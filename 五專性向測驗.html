@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>115學年度五專優先免試入學指南暨互動性向測驗</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 配置 Tailwind 自訂顏色與字體 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        amber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂滾動條與平滑過渡 */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .tab-active {
+            border-bottom: 3px solid #0d9488;
+            color: #0f766e;
+            font-weight: 700;
+            background-color: #f0fdfa;
+        }
+        /* 自訂選項按鈕動畫 */
+        .likert-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .likert-btn:hover {
+            transform: translateY(-2px);
+        }
+        input[type="radio"]:checked + .likert-label {
+            background-color: #0d9488;
+            color: white;
+            border-color: #0d9488;
+            box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.3);
+        }
+        input[type="checkbox"]:checked + .check-label {
+            background-color: #0f766e;
+            color: white;
+            border-color: #0f766e;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- 頂部導覽橫幅 -->
+    <header class="bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-700 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <span class="inline-block bg-teal-900/60 text-teal-100 text-xs sm:text-sm font-semibold px-3 py-1 rounded-full mb-2 border border-teal-500/30">
+                        技專校院招生委員會聯合會簡章解析
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-tight">
+                        115學年度五專優先免試入學指南
+                    </h1>
+                    <p class="mt-2 text-teal-100 text-sm sm:text-base max-w-2xl">
+                        專為國中生、家長與輔導老師打造：整合八大職群專業剖析、全台39校會考採計查詢、行前技術影片探索與何倫碼互動性向測驗。
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <button onclick="switchTab('quiz')" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-5 rounded-xl shadow-md transition transform hover:-translate-y-0.5 flex items-center gap-2 text-sm sm:text-base">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                        立即測驗我的五專性向
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 四大核心分頁導覽列 -->
+        <nav class="bg-white text-slate-600 border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+            <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+                <div class="flex overflow-x-auto no-scrollbar">
+                    <button id="tab-btn-clusters" onclick="switchTab('clusters')" class="tab-btn tab-active flex-1 min-w-[140px] py-4 px-3 text-center text-sm sm:text-base font-medium transition-colors hover:text-teal-700 hover:bg-slate-50 flex items-center justify-center gap-1.5">
+                        <span>🎯</span> 八大職群與學習影片
+                    </button>
+                    <button id="tab-btn-schools" onclick="switchTab('schools')" class="tab-btn flex-1 min-w-[140px] py-4 px-3 text-center text-sm sm:text-base font-medium transition-colors hover:text-teal-700 hover:bg-slate-50 flex items-center justify-center gap-1.5">
+                        <span>🏫</span> 全台39校與採計查詢
+                    </button>
+                    <button id="tab-btn-quiz" onclick="switchTab('quiz')" class="tab-btn flex-1 min-w-[140px] py-4 px-3 text-center text-sm sm:text-base font-medium transition-colors hover:text-teal-700 hover:bg-slate-50 flex items-center justify-center gap-1.5">
+                        <span>🧭</span> 互動性向測驗(30題)
+                    </button>
+                    <button id="tab-btn-guide" onclick="switchTab('guide')" class="tab-btn flex-1 min-w-[140px] py-4 px-3 text-center text-sm sm:text-base font-medium transition-colors hover:text-teal-700 hover:bg-slate-50 flex items-center justify-center gap-1.5">
+                        <span>📅</span> 升學優勢與重要日程
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ========================================== -->
+        <!-- 分頁 1：八大職群與招生學校總覽 -->
+        <!-- ========================================== -->
+        <section id="section-clusters" class="tab-section space-y-6">
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">八大職群專業解析與行前技術探索</h2>
+                        <p class="text-slate-500 text-sm mt-1">點擊下方職群按鈕快速篩選，了解各領域要學什麼、考什麼證照，並直接觀看推薦的技術入門影片！</p>
+                    </div>
+                </div>
+                
+                <!-- 職群篩選按鈕列 -->
+                <div id="cluster-filter-bar" class="flex flex-wrap gap-2 pt-2">
+                    <button onclick="filterClusters('all')" class="cluster-filter-btn bg-teal-600 text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm transition" data-cluster="all">
+                        全部八大職群
+                    </button>
+                    <!-- JS 動態生成各職群篩選按鈕 -->
+                </div>
+            </div>
+
+            <!-- 八大職群卡片容器 -->
+            <div id="clusters-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- JS 動態生成職群卡片 -->
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 分頁 2：全台39所招生學校一覽與採計查詢 -->
+        <!-- ========================================== -->
+        <section id="section-schools" class="tab-section hidden space-y-6">
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800">全台 39 所五專招生學校與會考採計查詢</h2>
+                <div class="mt-2 p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-900 flex items-start gap-2.5">
+                    <span class="text-lg">💡</span>
+                    <div>
+                        <strong>簡章採計重點提醒：</strong>
+                        所有<strong>國立五專各科</strong>，以及所有<strong>私立五專的「護理科」</strong>均<strong>有採計國中教育會考成績</strong>；其餘私立學校之科系多數<strong>不採計會考成績</strong>（僅比序多元學習、均衡學習、技藝優良與志願序等積分），適合會考表現較不理想但平時在校表現優良的同學！
+                    </div>
+                </div>
+
+                <!-- 搜尋與篩選控制列 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">關鍵字搜尋（校名或科系）</label>
+                        <input type="text" id="school-search" oninput="filterSchools()" placeholder="例如：護理、資訊、臺中..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">公 / 私立別</label>
+                        <select id="school-type" onchange="filterSchools()" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
+                            <option value="all">全部學校 (39校)</option>
+                            <option value="國立">國立學校 (8校)</option>
+                            <option value="私立">私立學校 (31校)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">所在地區</label>
+                        <select id="school-region" onchange="filterSchools()" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
+                            <option value="all">全台各地區</option>
+                            <option value="北部">北部地區（基北北桃竹苗）</option>
+                            <option value="中部">中部地區（中彰投雲）</option>
+                            <option value="南部">南部地區（嘉南高屏）</option>
+                            <option value="東部及離島">東部及離島（宜花東澎）</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">會考成績採計狀態</label>
+                        <select id="school-exam" onchange="filterSchools()" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
+                            <option value="all">全部顯示</option>
+                            <option value="has-non-exam">含「免採計會考」科系之學校</option>
+                            <option value="all-exam">全校皆採計會考成績</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-3 text-right text-xs text-slate-500">
+                    目前顯示 <span id="school-count" class="font-bold text-teal-700 text-sm">39</span> 所招生學校（全國總名額 9,973 名）
+                </div>
+            </div>
+
+            <!-- 學校列表容器 -->
+            <div id="schools-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- JS 動態生成學校卡片 -->
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 分頁 3：互動式五專性向測驗 (30題 + 適應力) -->
+        <!-- ========================================== -->
+        <section id="section-quiz" class="tab-section hidden space-y-6">
+            <!-- 測驗說明與快速測試工具列 -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-teal-100 text-teal-800 text-xs font-bold px-2.5 py-1 rounded-md">Holland 何倫碼理論</span>
+                        <span class="bg-slate-100 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-md">共 30 題 + 4 題檢核</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-2">五專科系性向與職業興趣測驗</h2>
+                    <p class="text-slate-500 text-sm mt-1">請依你平常在學校或生活中的真實感受作答，沒有標準答案。系統將為你找出最適合的五專職群與體驗影片！</p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <button type="button" onclick="autoFillQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-2 px-4 rounded-xl text-sm transition flex items-center gap-1.5 border border-slate-300">
+                        <span>⚡</span> 一鍵填入模擬作答（老師/體驗用）
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="bg-white hover:bg-rose-50 text-rose-600 font-medium py-2 px-3.5 rounded-xl text-sm transition border border-rose-200">
+                        重設
+                    </button>
+                </div>
+            </div>
+
+            <!-- 進度條 -->
+            <div class="bg-white px-5 py-3 rounded-xl shadow-sm border border-slate-200 sticky top-[61px] z-30">
+                <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                    <span>作答進度：<span id="quiz-progress-text" class="text-teal-700">0 / 30</span> 題</span>
+                    <span id="quiz-progress-percent">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="quiz-progress-bar" class="bg-teal-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- 測驗表單區 -->
+            <form id="aptitude-quiz-form" class="space-y-6">
+                <!-- 30題主測驗區 -->
+                <div id="quiz-questions-container" class="space-y-4">
+                    <!-- JS 動態生成 30 道交錯題目 -->
+                </div>
+
+                <!-- 附錄：4題職場適應力檢核 -->
+                <div class="bg-amber-50/70 p-5 sm:p-6 rounded-2xl border border-amber-200 space-y-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-amber-900 flex items-center gap-2">
+                            <span>🔍</span> 加值檢核：五專職場特質與現實條件評估（4題）
+                        </h3>
+                        <p class="text-xs sm:text-sm text-amber-800 mt-1">
+                            簡章中部分科系（如護理、醫檢、視光、電機、餐旅）對感官辨識、實作安全或抗壓性有特別提醒。請勾選符合你現況的項目（可複選，不影響六大興趣分數）：
+                        </p>
+                    </div>
+                    <div id="reality-checks-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <!-- JS 動態生成 4 題檢核 -->
+                    </div>
+                </div>
+
+                <!-- 提交按鈕與提示訊息框 -->
+                <div id="quiz-alert-box" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-sm font-medium"></div>
+
+                <div class="flex justify-center pt-2 pb-6">
+                    <button type="button" onclick="calculateQuizResult()" class="w-full sm:w-auto bg-teal-600 hover:bg-teal-700 text-white font-bold text-base sm:text-lg py-3.5 px-10 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5">
+                        📊 查看我的五專性向分析報告
+                    </button>
+                </div>
+            </form>
+
+            <!-- 測驗結果分析報告區（預設隱藏） -->
+            <div id="quiz-result-section" class="hidden space-y-6 pt-4">
+                <div class="bg-gradient-to-br from-teal-800 to-emerald-800 text-white p-6 sm:p-8 rounded-3xl shadow-xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-teal-600/50 pb-6">
+                        <div>
+                            <span class="bg-amber-400 text-slate-900 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider">專屬分析報告</span>
+                            <h3 class="text-2xl sm:text-3xl font-black mt-2">你的五專性向密碼：<span id="result-code-title" class="text-amber-300">--</span></h3>
+                            <p id="result-code-subtitle" class="text-teal-100 text-sm sm:text-base mt-1">--</p>
+                        </div>
+                        <button onclick="resetQuiz()" class="self-start md:self-center bg-white/15 hover:bg-white/25 text-white text-sm font-medium py-2 px-4 rounded-xl border border-white/30 transition">
+                            重新測驗
+                        </button>
+                    </div>
+
+                    <!-- 六大維度視覺化分數圖表 -->
+                    <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-7 bg-white/10 backdrop-blur-sm p-5 rounded-2xl border border-white/15 space-y-3">
+                            <h4 class="font-bold text-sm text-teal-100 mb-3">RIASEC 六大職業興趣維度得分分布（滿分25分）</h4>
+                            <div id="result-bars-container" class="space-y-3">
+                                <!-- JS 動態生成長條圖 -->
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 bg-white text-slate-800 p-5 sm:p-6 rounded-2xl shadow-md space-y-3">
+                            <h4 class="font-bold text-lg text-teal-800 flex items-center gap-2">
+                                <span>✨</span> 你的性格與學習特質解析
+                            </h4>
+                            <p id="result-personality-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+                            <div id="result-reality-feedback" class="pt-2 border-t border-slate-100 text-xs text-slate-600 space-y-1"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 推薦職群與行前影片行動建議 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <h4 class="text-xl font-bold text-slate-800">🎯 為你推薦的五專職群、科系與入門體驗影片</h4>
+                    <p class="text-sm text-slate-500">根據你的最高分組合，建議優先探索以下五專領域，並點選影片連結提前感受上課與實作內容：</p>
+                    <div id="result-recommendations-container" class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+                        <!-- JS 動態生成推薦卡片 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 分頁 4：五專升學優勢與115學年度重要時程 -->
+        <!-- ========================================== -->
+        <section id="section-guide" class="tab-section hidden space-y-6">
+            <!-- 五專五大升學優勢 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-4">為什麼選擇讀五專？五大核心優勢一覽</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-100">
+                        <div class="text-2xl mb-2">💰</div>
+                        <h3 class="font-bold text-teal-900 text-base">前三年免學費＋展翅計畫補助</h3>
+                        <p class="text-sm text-slate-600 mt-1">專一至專三比照高中職享有<strong>免學費補助</strong>；專四、專五可申請教育部「展翅計畫」，由企業贊助學雜費並提供每月 6,000～10,000 元生活獎學金，畢業直接就業！</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                        <div class="text-2xl mb-2">🎓</div>
+                        <h3 class="font-bold text-emerald-900 text-base">五年一貫，授予「副學士」學位</h3>
+                        <p class="text-sm text-slate-600 mt-1">免去高三升學考試壓力，五年一貫紮實培養一技之長，修滿學分即授予副學士學位，由具備實務經驗的大學碩博士師資授課。</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-100">
+                        <div class="text-2xl mb-2">🛠️</div>
+                        <h3 class="font-bold text-sky-900 text-base">考場即教室，證照與實習並重</h3>
+                        <p class="text-sm text-slate-600 mt-1">各校廣設勞動部乙／丙級國家技能檢定考場與模擬病房、類產線基地，專四、專五安排全學期或全年職場帶薪實習，畢業即具備業界即戰力。</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-100">
+                        <div class="text-2xl mb-2">🚀</div>
+                        <h3 class="font-bold text-amber-900 text-base">進可攻退可守的多元升學路</h3>
+                        <p class="text-sm text-slate-600 mt-1">畢業後可報考<strong>二技</strong>（再讀2年拿學士學位）、參加一般大學／四技轉學考，或先就業累積<strong>3年工作經驗</strong>，直接以同等學力報考國內外碩士班！</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 md:col-span-2 lg:col-span-2">
+                        <div class="text-2xl mb-2">📊</div>
+                        <h3 class="font-bold text-indigo-900 text-base">五專優先免試入學比序重點（滿分 101 分）</h3>
+                        <p class="text-sm text-slate-600 mt-1">
+                            全國一區，每人最多可選填 <strong>30 個志願</strong>。總積分包含：<strong>國中教育會考（32分）</strong>、<strong>志願序（26分，第1~5志願均為滿分26分）</strong>、<strong>均衡學習（21分）</strong>、<strong>多元學習表現（15分，含競賽7分與服務學習15分）</strong>、<strong>技藝優良（3分）</strong>、<strong>弱勢身分（3分）</strong>及<strong>寫作測驗（1分）</strong>。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 115學年度重要日程表 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800">115學年度五專優先免試入學重要日程表</h2>
+                    <span class="text-xs text-slate-500">資料來源：115學年度五專優先免試入學招生簡章</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                <th class="py-3 px-4 font-bold w-1/3 sm:w-2/5">辦理日期與時間</th>
+                                <th class="py-3 px-4 font-bold">重要招生作業項目</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-medium text-teal-800">115年1月15日(四) 起</td>
+                                <td class="py-3 px-4">簡章公告暨下載（技專校院招生委員會聯合會網站）</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-medium text-teal-800">115年5月18日(一) 10:00 ～ 5月22日(五) 12:00</td>
+                                <td class="py-3 px-4"><strong>國中學校集體報名</strong>（應屆畢業生以透過就讀國中集體報名為原則）</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-medium text-teal-800">115年5月19日(二) 10:00 ～ 5月22日(五) 15:00</td>
+                                <td class="py-3 px-4"><strong>個別網路報名</strong>（非應屆畢業生、同等學力或特殊原因者）</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-medium text-teal-800">115年5月27日(三) 10:00 ～ 6月3日(三) 17:00</td>
+                                <td class="py-3 px-4">開放網路志願選填系統<strong>【練習版】</strong>操作練習</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-medium text-teal-800">115年6月2日(二) 10:00 ～ 6月3日(三) 12:00</td>
+                                <td class="py-3 px-4">查詢比序積分（不含會考及志願序積分）暨申請成績複查</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 bg-amber-50/50">
+                                <td class="py-3 px-4 font-bold text-amber-800">115年6月4日(四) 10:00 ～ 6月8日(一) 17:00</td>
+                                <td class="py-3 px-4 font-bold text-amber-900">開放網路志願選填登記【正式版】（最多選填30個志願，確定送出後不得修改）</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-medium text-teal-800">115年6月5日(五) 15:00 起</td>
+                                <td class="py-3 px-4">查詢含國中教育會考成績之積分及級距（不含志願序積分）</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 bg-teal-50/50">
+                                <td class="py-3 px-4 font-bold text-teal-900">115年6月11日(四) 09:00 起</td>
+                                <td class="py-3 px-4 font-bold text-teal-900">錄取公告及分發結果網路查詢（當日17:00前受理分發結果複查）</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-medium text-teal-800">115年6月15日(一) 12:00 止</td>
+                                <td class="py-3 px-4"><strong>錄取生報到</strong>及已報到生聲明放棄錄取資格截止</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-slate-800 text-slate-400 text-xs sm:text-sm py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <p>115學年度五專優先免試入學輔導輔助工具｜資料依據技專校院招生委員會聯合會簡章整理</p>
+            <p class="text-slate-500">實際招生名額與規定以官方最新公告為準</p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- JavaScript 資料庫與互動邏輯 -->
+    <!-- ========================================== -->
+    <script>
+        // 1. 八大職群完整資料庫
+        const clustersData = [
+            {
+                id: 'medical',
+                name: '醫護與健康照護群',
+                icon: '🩺',
+                badgeColor: 'bg-rose-100 text-rose-800',
+                riasec: ['S', 'I'],
+                departments: '護理科、物理治療科、職能治療科、視光（學）科、醫學檢驗生物技術科、醫學影像暨放射科學（技術）科、牙體技術科、口腔衛生學科、長期照顧與健康促進管理科、醫務暨健康事業管理科',
+                schools: '國立臺中科大、國立臺南護專、輔英科大、弘光科大、中臺科大、中華醫事科大、美和科大、德育護理健康學院、馬偕醫專、仁德醫專、樹人醫專、慈惠醫專、耕莘健康管理專校、敏惠醫專、育英醫專、崇仁醫專、聖母醫專、新生醫專、慈濟大學、康寧大學',
+                subjects: '基礎醫學（解剖學、生理學、病理學、藥理學、微生物與免疫學）、各科臨床護理學、身體評估、光學與驗光配鏡實務、輻射防護與醫學影像、牙體形態與3D數位牙技、臨床醫院實習',
+                licenses: '考選部專技高考「護理師」、「物理治療師」、「職能治療師」、「醫事檢驗師」、「醫事放射師」、「驗光師」、「牙體技術師」國家執照、單一級照顧服務員',
+                career: '各大醫學中心、地區醫院、診所、驗光所、牙技所、醫檢所、長照機構、衛生行政單位或校護／廠護；亦可直升二技護理或醫事相關科系，考取執照後可直接報考研究所。',
+                videos: [
+                    { title: '護理師臨床基本技術與OSCE實作示範', query: '護理技術 OSCE 臨床技能 教學' },
+                    { title: '驗光師配鏡與視光儀器操作介紹', query: '視光科 驗光配鏡 實作 教學' },
+                    { title: '數位牙體技術與3D列印假牙製作', query: '牙體技術科 數位牙科 3D列印 教學' }
+                ]
+            },
+            {
+                id: 'engineering',
+                name: '工程與智慧科技群',
+                icon: '⚙️',
+                badgeColor: 'bg-blue-100 text-blue-800',
+                riasec: ['R', 'I'],
+                departments: '智慧自動化工程科、電機（工程）科、電子工程科、機械工程科、精密機械工程科、半導體（與光電）工程科、航空機械科、自動化工程科、化學工程與材料工程科、土木工程科、建築科、環境工程與科學科、職業安全衛生科、公共安全及消防科',
+                schools: '國立臺北科大、國立高雄科大、國立虎尾科大、國立澎湖科大、南臺科大、嘉南藥理大學、龍華科大、輔英科大、正修科大、大仁科大、中華醫事科大、南開科大、中華科大、臺北城市科大、宏國德霖科大、黎明技術學院、仁德醫專',
+                subjects: '基本電學、電子學、工程圖學與電腦輔助製圖（CAD/BIM）、可程式控制（PLC）、機電整合、單晶片微電腦、半導體製程與封測、CNC數值控制加工、材料力學、環境監測與職業安全衛生法規',
+                licenses: '勞動部室內配線、工業配線、數位電子、儀表電子、機電整合、氣壓、CNC銑床、建築製圖乙／丙級技術士；消防設備師（士）、職業安全衛生管理員（甲／乙級）、iPAS經濟部產業人才鑑定',
+                career: '投入半導體大廠（製程／設備工程師）、工具機與精密機械廠、自動化與機器人產業、航空維修（長榮航太／漢翔）、營造與建築師事務所、台電／中油／中鋼等國營事業，或擔任企業專責職安衛管理師。',
+                videos: [
+                    { title: 'PLC可程式控制與機電整合自動化實作', query: 'PLC 可程式控制 機電整合 教學' },
+                    { title: '半導體製程與無塵室設備入門介紹', query: '半導體製程 設備工程師 入門 教學' },
+                    { title: 'CNC數控加工與SolidWorks 3D機械製圖', query: 'CNC 加工 SolidWorks 機械製圖 教學' }
+                ]
+            },
+            {
+                id: 'cs-ai',
+                name: '資訊與人工智慧群',
+                icon: '💻',
+                badgeColor: 'bg-indigo-100 text-indigo-800',
+                riasec: ['I', 'R'],
+                departments: '資訊工程科、資訊管理科、資訊應用菁英班、智慧網路應用科、人工智慧暨醫療應用科',
+                schools: '國立虎尾科大、國立臺中科大、國立臺北商業大學、南臺科大、嘉南藥理大學、正修科大、臺北城市科大、致理科大、宏國德霖科大、馬偕醫專、仁德醫專、樹人醫專、康寧大學',
+                subjects: '程式設計（Python、C/C++、Java）、資料結構與演算法、數位邏輯設計、網路通訊與資訊安全、資料庫管理、嵌入式系統、物聯網（AIoT）、大數據分析與人工智慧應用',
+                licenses: '勞動部電腦軟體應用、電腦硬體裝修、網路架設乙／丙級技術士；APCS大學程式設計先修檢測、CPE程式檢定、iPAS AI應用規劃師、Cisco網路與資安國際認證',
+                career: '擔任軟體工程師、AI應用工程師、系統分析師、網管與資安工程師、APP／網頁開發工程師、資料庫管理師，或進入科技園區及智慧醫療資訊部門。',
+                videos: [
+                    { title: 'Python程式設計零基礎入門與AI應用', query: 'Python 程式設計 入門 教學' },
+                    { title: 'Arduino與AIoT物聯網感測器實作', query: 'Arduino 物聯網 感測器 實作 教學' },
+                    { title: '電腦硬體裝修與網路架設基礎概念', query: '電腦硬體裝修 網路架設 教學' }
+                ]
+            },
+            {
+                id: 'business',
+                name: '商業與管理群',
+                icon: '📈',
+                badgeColor: 'bg-amber-100 text-amber-800',
+                riasec: ['E', 'C'],
+                departments: '企業管理科、國際貿易（與經營）科、財務金融科、會計資訊科、會計與資料科學科、財政稅務科、保險金融管理科、醫藥保健商務科',
+                schools: '國立臺中科大、國立臺北商業大學、致理科大、新生醫專、康寧大學',
+                subjects: '經濟學、會計學、統計學、財務管理、行銷管理、企業概論、租稅法規與民商法、國際貿易實務、商業智慧（BI）與大數據行銷應用',
+                licenses: '考試院普考「記帳士」、高考「會計師」資格；勞動部會計事務（資訊項）、國貿業務、門市服務乙／丙級技術士；證券商業務員、期貨商業務員、信託與保險業務員金融證照',
+                career: '進入銀行、證券、金控與保險業擔任理財與金融人員，或擔任企業財務、會計、審計、稅務處理、國際貿易採購與數位行銷企劃人員，亦可報考財稅與金融公職。',
+                videos: [
+                    { title: '會計學基礎借貸法則與財務報表入門', query: '會計學 基礎入門 借貸法則 教學' },
+                    { title: '企業行銷企劃與商業模式簡報技巧', query: '行銷企劃 商業模式 簡報 教學' },
+                    { title: '金融理財基礎與投資工具認識', query: '金融理財 基礎入門 投資 教學' }
+                ]
+            },
+            {
+                id: 'language',
+                name: '外語與國際商務群',
+                icon: '🌍',
+                badgeColor: 'bg-sky-100 text-sky-800',
+                riasec: ['C', 'E'],
+                departments: '應用英語科、應用外語科、應用日語科、英國語文科、法國語文科、德國語文科、西班牙語文科、日本語文科、醫療商務外語科',
+                schools: '國立臺中科大、國立臺北商業大學、輔英科大、臺北城市科大、文藻外語大學、致理科大、宏國德霖科大、樹人醫專、崇仁醫專、康寧大學',
+                subjects: '目標外語聽說讀寫與口筆譯訓練、第二外語選修（日／韓／法／德／西語）、跨文化溝通、國際商務與經貿實務、國際會展與觀光導覽、AI數位英語溝通',
+                licenses: '多益（TOEIC）、全民英檢（GEPT）、日本語能力試驗（JLPT N1/N2）、韓語檢定（TOPIK）、法／德／西語檢定、交通部外語領隊與導遊人員證照、國貿實務證照',
+                career: '外商企業與高科技大廠國外業務／日語現場管理師、國際行銷與會展企劃、航空公司空服與地勤人員、國際飯店與旅行社領隊導遊、專業口筆譯及雙語教學人才。',
+                videos: [
+                    { title: '多益TOEIC高分聽力閱讀與商務英語會話', query: '多益 TOEIC 商務英語 教學' },
+                    { title: '日語五十音與基礎職場商務會話入門', query: '日語入門 五十音 基礎會話 教學' },
+                    { title: '航空地勤與國際會展實務工作介紹', query: '航空地勤 國際會展 工作介紹' }
+                ]
+            },
+            {
+                id: 'hospitality-food',
+                name: '餐旅、觀光與食品生技群',
+                icon: '🍳',
+                badgeColor: 'bg-orange-100 text-orange-800',
+                riasec: ['E', 'I'],
+                departments: '餐飲廚藝科、餐飲管理科、餐旅管理科、餐旅廚藝管理科、健康餐旅科、觀光科、海洋運動休閒與觀光管理科、食品科技科、食品營養科、食藥產業暨檢測科技科、生技製藥技術科、製藥工程科',
+                schools: '國立高雄餐旅大學、國立臺東專科學校、嘉南藥理大學、大仁科大、中華醫事科大、美和科大、臺北城市科大、宏國德霖科大、台北海洋科大、德育護理健康學院、馬偕醫專、仁德醫專、慈惠醫專、耕莘健康管理專校、崇仁醫專、聖母醫專、新生醫專',
+                subjects: '中西餐烹調與烘焙實務、咖啡與飲料調製、旅館與房務管理、觀光遊憩規劃、食品化學與分析檢驗、HACCP食品安全管制、臨床與團體膳食營養學、藥物化學與PIC/S GMP製藥工程',
+                licenses: '考選部高考「營養師」、「食品技師」資格；勞動部中餐烹調、西餐烹調、烘焙食品、飲料調製、餐旅服務、食品檢驗分析乙／丙級技術士、HACCP證照、領隊導遊證照',
+                career: '星級飯店與連鎖餐飲集團主廚及管理幹部、航空公司與旅行社、海上遊輪餐勤、食品大廠品保與研發工程師、醫院與學校營養師、藥廠與生技公司製藥及品管分析人員。',
+                videos: [
+                    { title: '中餐烹調丙級證照刀工與菜餚實作示範', query: '中餐烹調 丙級 證照 教學' },
+                    { title: '烘焙食品丙級西點蛋糕與麵包製作教學', query: '烘焙丙級 西點蛋糕 麵包 教學' },
+                    { title: '食品檢驗分析實驗室與HACCP食安管理', query: '食品檢驗分析 HACCP 教學' }
+                ]
+            },
+            {
+                id: 'beauty-care',
+                name: '美容造型、幼保與寵物照護群',
+                icon: '🧸',
+                badgeColor: 'bg-pink-100 text-pink-800',
+                riasec: ['S', 'A'],
+                departments: '幼兒保育科、嬰幼兒保育科、化妝品應用（與管理）科、美容保健科、美容造型設計科、生物醫學及美容保健科、藥粧生技產業科、寵物照護暨（與）美容科、生命關懷事業科',
+                schools: '國立臺南護專、嘉南藥理大學、大仁科大、中華醫事科大、美和科大、德育護理健康學院、馬偕醫專、仁德醫專、樹人醫專、慈惠醫專、耕莘健康管理專校、敏惠醫專、育英醫專、崇仁醫專、聖母醫專、新生醫專、康寧大學',
+                subjects: '幼兒發展與保育、教保活動設計與實習、化妝品調製與配方設計、皮膚生理學、美容美體與整體造型、芳香療法、寵物臨床疾病保健與行為訓練、犬貓美容修剪、殯葬禮儀服務',
+                licenses: '教育部審認「合格幼兒園教保員」資格；勞動部保母（托育）人員單一級、美容、女子美髮、化學、寵物美容、喪禮服務乙／丙級技術士、NAHA國際芳療師認證',
+                career: '公私立幼兒園教保員與托嬰中心人員、醫美診所諮詢師、化妝品研發與品管工程師、新娘秘書與整體造型師、動物醫院獸醫助理與寵物美容創業、生命禮儀師。',
+                videos: [
+                    { title: '美容丙級護膚與彩妝紙圖實作示範', query: '美容丙級 護膚 彩妝 教學' },
+                    { title: '托育人員(保母)單一級檢定照護實作', query: '保母 托育人員 單一級 術科 教學' },
+                    { title: '寵物美容丙級貴賓犬基本剪毛技巧', query: '寵物美容 丙級 貴賓犬 修剪 教學' }
+                ]
+            },
+            {
+                id: 'design-marine',
+                name: '設計、數位媒體與海事群',
+                icon: '🎨',
+                badgeColor: 'bg-purple-100 text-purple-800',
+                riasec: ['A', 'R'],
+                departments: '創意商品設計菁英班、多媒體設計科、數位多媒體科、數位媒體創意設計科、數位影視動畫科、電競數位遊戲與動畫設計科、室內設計科；海事類：航海科、輪機工程科、漁業科技與管理科',
+                schools: '國立高雄科大（海事類）、國立臺中科大、大仁科大、宏國德霖科大、台北海洋科大、黎明技術學院、慈惠醫專、康寧大學',
+                subjects: '【設計媒體類】基礎素描與色彩學、2D/3D電腦繪圖與動畫、影音剪輯與特效後製、UI/UX互動設計、遊戲美術與程式、AI影像生成（AIGC）、室內空間規劃；【海事類】船舶操縱、航行安全、商船輪機管理與動力系統',
+                licenses: 'Adobe國際認證（ACP）、勞動部視覺傳達設計、印前製程、建築物室內設計乙／丙級技術士；海事類為交通部航海人員測驗（一等船副、一等管輪）',
+                career: '產品與文創設計師、影視動畫與遊戲美術設計師、UI/UX設計師、室內設計師、電競賽事企劃與導播；海事類可任職於長榮／陽明等國際航運公司（高薪商船船副／管輪）、港務公司或海巡署。',
+                videos: [
+                    { title: 'Blender 3D建模與動畫製作零基礎教學', query: 'Blender 3D 建模 入門 教學' },
+                    { title: '室內設計SketchUp 3D空間繪圖入門', query: 'SketchUp 室內設計 3D建模 教學' },
+                    { title: '商船航海駕駛室與輪機工程實習生活', query: '航海科 輪機工程科 實習 介紹' }
+                ]
+            }
+        ];
+
+        // 2. 全台 39 所五專招生學校資料庫
+        const schoolsData = [
+            { code: '104', name: '國立臺北科技大學', type: '國立', region: '北部', city: '臺北市大安區', quota: 24, depts: [{ name: '智慧自動化工程科', exam: true }] },
+            { code: '105', name: '國立高雄科技大學', type: '國立', region: '南部', city: '高雄市三民/楠梓/旗津', quota: 140, depts: [{ name: '航海科', exam: true }, { name: '輪機工程科', exam: true }, { name: '漁業科技與管理科', exam: true }, { name: '模具工程科', exam: true }] },
+            { code: '107', name: '國立虎尾科技大學', type: '國立', region: '中部', city: '雲林縣虎尾鎮', quota: 72, depts: [{ name: '精密機械工程科', exam: true }, { name: '資訊工程科', exam: true }] },
+            { code: '109', name: '國立澎湖科技大學', type: '國立', region: '東部及離島', city: '澎湖縣馬公市', quota: 15, depts: [{ name: '電機科', exam: true }] },
+            { code: '112', name: '國立高雄餐旅大學', type: '國立', region: '南部', city: '高雄市小港區', quota: 40, depts: [{ name: '餐飲廚藝科(五專菁英班)', exam: true }] },
+            { code: '113', name: '國立臺中科技大學', type: '國立', region: '中部', city: '臺中市北區/西區', quota: 668, depts: [{ name: '國際貿易與經營科', exam: true }, { name: '會計資訊科', exam: true }, { name: '保險金融管理科', exam: true }, { name: '企業管理科', exam: true }, { name: '應用英語科', exam: true }, { name: '應用日語科', exam: true }, { name: '資訊管理科', exam: true }, { name: '資訊工程科', exam: true }, { name: '護理科', exam: true }, { name: '資訊應用菁英班', exam: true }, { name: '創意商品設計菁英班', exam: true }] },
+            { code: '114', name: '國立臺北商業大學', type: '國立', region: '北部', city: '臺北市中正區', quota: 315, depts: [{ name: '會計與資料科學科', exam: true }, { name: '財務金融科', exam: true }, { name: '財政稅務科', exam: true }, { name: '國際貿易科', exam: true }, { name: '應用外語科', exam: true }, { name: '企業管理科', exam: true }, { name: '資訊管理科', exam: true }] },
+            { code: '502', name: '國立臺南護理專科學校', type: '國立', region: '南部', city: '臺南市中西區', quota: 324, depts: [{ name: '護理科', exam: true }, { name: '化妝品應用科', exam: true }, { name: '老人服務事業科', exam: true }] },
+            { code: '503', name: '國立臺東專科學校', type: '國立', region: '東部及離島', city: '臺東縣臺東市', quota: 27, depts: [{ name: '餐旅管理科', exam: true }, { name: '食品科技科', exam: true }] },
+            { code: '202', name: '南臺科技大學', type: '私立', region: '南部', city: '臺南市永康區', quota: 224, depts: [{ name: '電機工程科', exam: false }, { name: '資訊工程科', exam: false }, { name: '化學工程與材料工程科', exam: false }, { name: '電子工程科', exam: false }, { name: '機械工程科', exam: false }, { name: '半導體與光電工程科', exam: false }] },
+            { code: '204', name: '嘉南藥理大學', type: '私立', region: '南部', city: '臺南市仁德區', quota: 111, depts: [{ name: '公共安全及消防科', exam: true }, { name: '食品科技科', exam: true }, { name: '食藥產業暨檢測科技科', exam: true }, { name: '智慧網路應用科', exam: true }, { name: '環境工程與科學科', exam: true }, { name: '職業安全衛生科', exam: true }, { name: '藥粧生技產業科', exam: true }] },
+            { code: '206', name: '龍華科技大學', type: '私立', region: '北部', city: '桃園市龜山區', quota: 113, depts: [{ name: '半導體工程科', exam: false }, { name: '電子工程科', exam: false }, { name: '電機工程科', exam: false }, { name: '機械工程科', exam: false }] },
+            { code: '207', name: '輔英科技大學', type: '私立', region: '南部', city: '高雄市大寮區', quota: 383, depts: [{ name: '護理科', exam: true }, { name: '醫學檢驗生物技術科', exam: true }, { name: '環境工程與科學科', exam: false }, { name: '應用外語科', exam: false }] },
+            { code: '209', name: '弘光科技大學', type: '私立', region: '中部', city: '臺中市沙鹿區', quota: 30, depts: [{ name: '護理科', exam: true }] },
+            { code: '211', name: '正修科技大學', type: '私立', region: '南部', city: '高雄市鳥松區', quota: 156, depts: [{ name: '土木工程科', exam: true }, { name: '建築科', exam: true }, { name: '電子工程科', exam: true }, { name: '機械工程科', exam: true }, { name: '電機工程科', exam: true }, { name: '資訊工程科', exam: true }] },
+            { code: '216', name: '大仁科技大學', type: '私立', region: '南部', city: '屏東縣鹽埔鄉', quota: 87, depts: [{ name: '生技製藥技術科', exam: false }, { name: '寵物照護暨美容科', exam: false }, { name: '消防安全科', exam: false }, { name: '多媒體設計科', exam: false }] },
+            { code: '220', name: '中臺科技大學', type: '私立', region: '中部', city: '臺中市北屯區', quota: 20, depts: [{ name: '醫學影像暨放射科學科', exam: true }] },
+            { code: '225', name: '中華醫事科技大學', type: '私立', region: '南部', city: '臺南市仁德區', quota: 495, depts: [{ name: '護理科', exam: true }, { name: '醫學檢驗生物技術科', exam: false }, { name: '食品營養科', exam: false }, { name: '醫務暨健康事業管理科', exam: false }, { name: '職業安全衛生科', exam: false }, { name: '幼兒保育科', exam: false }, { name: '視光科', exam: false }, { name: '生物醫學及美容保健科', exam: false }, { name: '製藥工程科', exam: false }, { name: '寵物照護與美容科', exam: false }] },
+            { code: '228', name: '南開科技大學', type: '私立', region: '中部', city: '南投縣草屯鎮', quota: 33, depts: [{ name: '電機與資訊技術科', exam: false }, { name: '自動化工程科', exam: false }] },
+            { code: '229', name: '中華科技大學', type: '私立', region: '北部', city: '臺北市南港區', quota: 60, depts: [{ name: '航空機械科', exam: false }, { name: '電機與資訊工程科', exam: false }, { name: '建築科', exam: false }] },
+            { code: '232', name: '美和科技大學', type: '私立', region: '南部', city: '屏東縣內埔鄉', quota: 212, depts: [{ name: '護理科', exam: true }, { name: '美容科保健造型設計組', exam: false }, { name: '美容科寵物美容設計組', exam: false }, { name: '食品營養科', exam: false }, { name: '餐旅管理科', exam: false }, { name: '觀光科', exam: false }, { name: '口腔衛生學科', exam: false }, { name: '嬰幼兒保育科', exam: false }] },
+            { code: '239', name: '臺北城市科技大學', type: '私立', region: '北部', city: '臺北市北投區', quota: 108, depts: [{ name: '電機工程科', exam: false }, { name: '資訊工程科', exam: false }, { name: '應用外語科', exam: false }, { name: '餐飲事業科', exam: false }] },
+            { code: '241', name: '文藻外語大學', type: '私立', region: '南部', city: '高雄市三民區', quota: 305, depts: [{ name: '英國語文科', exam: true }, { name: '法國語文科', exam: true }, { name: '德國語文科', exam: true }, { name: '西班牙語文科', exam: true }, { name: '日本語文科', exam: true }] },
+            { code: '245', name: '致理科技大學', type: '私立', region: '北部', city: '新北市板橋區', quota: 184, depts: [{ name: '企業管理科', exam: true }, { name: '財務金融科', exam: true }, { name: '會計資訊科', exam: true }, { name: '國際貿易科', exam: true }, { name: '應用英語科', exam: true }, { name: '資訊管理科', exam: true }] },
+            { code: '246', name: '宏國德霖科技大學', type: '私立', region: '北部', city: '新北市土城區', quota: 167, depts: [{ name: '土木工程科', exam: false }, { name: '室內設計科', exam: false }, { name: '機械工程科', exam: false }, { name: '資訊工程科', exam: false }, { name: '應用外語科', exam: false }, { name: '餐旅管理科', exam: false }] },
+            { code: '249', name: '台北海洋科技大學', type: '私立', region: '北部', city: '臺北士林/新北淡水', quota: 62, depts: [{ name: '海洋運動休閒與觀光管理科', exam: false }, { name: '餐飲管理科', exam: true }, { name: '電競數位遊戲與動畫設計科', exam: false }] },
+            { code: '415', name: '黎明技術學院', type: '私立', region: '北部', city: '新北市泰山區', quota: 43, depts: [{ name: '電機工程科', exam: false }, { name: '數位多媒體科', exam: false }] },
+            { code: '417', name: '德育護理健康學院', type: '私立', region: '北部', city: '基隆市中山區', quota: 120, depts: [{ name: '護理科', exam: true }, { name: '幼兒保育科', exam: false }, { name: '餐旅廚藝管理科', exam: false }] },
+            { code: '602', name: '馬偕醫護管理專科學校', type: '私立', region: '北部', city: '臺北關渡/新北三芝', quota: 529, depts: [{ name: '護理科', exam: true }, { name: '幼兒保育科', exam: false }, { name: '餐飲管理科', exam: false }, { name: '化妝品應用與管理科', exam: false }, { name: '視光學科', exam: false }, { name: '生命關懷事業科', exam: false }, { name: '人工智慧暨醫療應用科', exam: false }, { name: '智慧科技長期照顧科', exam: false }] },
+            { code: '603', name: '仁德醫護管理專科學校', type: '私立', region: '北部', city: '苗栗縣後龍鎮', quota: 679, depts: [{ name: '護理科', exam: true }, { name: '復健科', exam: false }, { name: '醫事檢驗科', exam: false }, { name: '視光學科', exam: false }, { name: '生命關懷事業科', exam: false }, { name: '口腔衛生學科', exam: false }, { name: '餐旅管理科', exam: false }, { name: '職業安全衛生與科技廠防災科', exam: false }, { name: '生技製藥經營管理科', exam: false }, { name: '人工智慧暨醫療應用科', exam: false }, { name: '高齡健康促進科', exam: false }] },
+            { code: '604', name: '樹人醫護管理專科學校', type: '私立', region: '南部', city: '高雄市路竹區', quota: 884, depts: [{ name: '護理科', exam: true }, { name: '物理治療科', exam: true }, { name: '職能治療科', exam: true }, { name: '視光學科', exam: false }, { name: '應用英語科', exam: false }, { name: '應用日語科', exam: false }, { name: '資訊管理科', exam: false }, { name: '幼兒保育科', exam: false }, { name: '醫學影像暨放射技術科', exam: false }, { name: '牙體技術科', exam: false }, { name: '美容保健科', exam: false }, { name: '口腔衛生學科', exam: false }] },
+            { code: '605', name: '慈惠醫護管理專科學校', type: '私立', region: '南部', city: '屏東縣南州鄉', quota: 186, depts: [{ name: '護理科', exam: true }, { name: '數位媒體創意設計科', exam: false }, { name: '幼兒保育科', exam: false }, { name: '物理治療科', exam: false }, { name: '美容造型設計科', exam: false }, { name: '餐飲管理科', exam: false }] },
+            { code: '606', name: '耕莘健康管理專科學校', type: '私立', region: '北部', city: '新北新店/宜蘭三星', quota: 540, depts: [{ name: '護理科(新店/宜蘭)', exam: true }, { name: '嬰幼兒保育科', exam: false }, { name: '化妝品應用與管理科', exam: false }, { name: '口腔衛生與健康照護科', exam: false }, { name: '健康餐旅科', exam: false }] },
+            { code: '607', name: '敏惠醫護管理專科學校', type: '私立', region: '南部', city: '臺南市柳營區', quota: 501, depts: [{ name: '護理科', exam: true }, { name: '幼兒保育科', exam: false }, { name: '美容保健科', exam: false }, { name: '牙體技術科', exam: false }, { name: '長期照顧與健康促進管理科', exam: false }] },
+            { code: '609', name: '育英醫護管理專科學校', type: '私立', region: '南部', city: '高雄市三民區', quota: 200, depts: [{ name: '護理科', exam: true }, { name: '老人健康服務事業管理科', exam: false }, { name: '化妝品應用與管理科', exam: false }] },
+            { code: '610', name: '崇仁醫護管理專科學校', type: '私立', region: '南部', city: '嘉義縣大林/嘉義市', quota: 458, depts: [{ name: '護理科', exam: true }, { name: '餐飲管理科', exam: false }, { name: '美容保健科', exam: false }, { name: '醫療商務外語科', exam: false }, { name: '健康長照管理科', exam: false }] },
+            { code: '611', name: '聖母醫護管理專科學校', type: '私立', region: '東部及離島', city: '宜蘭縣三星鄉', quota: 180, depts: [{ name: '護理科', exam: true }, { name: '牙體技術暨數位應用科', exam: false }, { name: '餐旅與休閒遊憩管理科', exam: false }, { name: '化妝品應用與管理科', exam: false }, { name: '幼兒保育科', exam: false }] },
+            { code: '612', name: '新生醫護管理專科學校', type: '私立', region: '北部', city: '桃園市龍潭區', quota: 805, depts: [{ name: '護理科', exam: true }, { name: '視光學科', exam: false }, { name: '口腔衛生學科', exam: false }, { name: '幼兒保育科', exam: false }, { name: '醫藥保健商務科', exam: false }, { name: '健康休閒管理科', exam: false }, { name: '美容造型科', exam: false }] },
+            { code: '822', name: '慈濟大學', type: '私立', region: '東部及離島', city: '花蓮縣花蓮市', quota: 125, depts: [{ name: '護理科(建國校區)', exam: true }] },
+            { code: '832', name: '康寧大學', type: '私立', region: '北部', city: '臺北市內湖區', quota: 348, depts: [{ name: '護理科', exam: true }, { name: '視光科', exam: true }, { name: '資訊管理科', exam: false }, { name: '應用外語科', exam: false }, { name: '嬰幼兒保育科', exam: false }, { name: '企業管理科', exam: false }, { name: '數位影視動畫科', exam: false }] }
+        ];
+
+        // 3. 30題互動式性向測驗題庫（RIASEC 交錯排列，每型5題）
+        const quizQuestions = [
+            // Round 1
+            { id: 1, type: 'R', text: '組裝模型、修理腳踏車或動手做木工、簡易電路小物，會讓我有滿滿的成就感。' },
+            { id: 2, type: 'I', text: '遇到難解的數學題或科學謎題時，我喜歡追根究柢找出背後的邏輯與原因。' },
+            { id: 3, type: 'A', text: '我很在意簡報排版、穿搭造型或房間佈置的美感，喜歡發揮創意與眾不同。' },
+            { id: 4, type: 'S', text: '朋友心情不好或遇到困難時，我很有耐心傾聽並給予安慰或協助。' },
+            { id: 5, type: 'E', text: '在分組報告或班級活動中，我通常會主動出來分配工作、協調大家完成目標。' },
+            { id: 6, type: 'C', text: '我習慣把筆記、零用錢收支或電腦資料夾整理得井井有條，討厭雜亂無章。' },
+            // Round 2
+            { id: 7, type: 'R', text: '比起整天坐在教室聽講，我更喜歡在實驗室、工場或戶外實際操作儀器與設備。' },
+            { id: 8, type: 'I', text: '我對人體奧秘、疾病成因、藥物成分或食品營養標示背後的科學原理感到好奇。' },
+            { id: 9, type: 'A', text: '剪輯短影音、畫插畫、攝影或設計遊戲角色與海報，是我平常很感興趣的事。' },
+            { id: 10, type: 'S', text: '照顧小朋友、長輩或毛小孩，並細心觀察他們的需求，對我來說是一件開心的事。' },
+            { id: 11, type: 'E', text: '我喜歡思考「怎麼把東西賣出去」或「如何規劃一場吸引人參加的活動」。' },
+            { id: 12, type: 'C', text: '處理數字計算、核對資料細節或遵守規則流程時，我通常很細心，不容易出錯。' },
+            // Round 3
+            { id: 13, type: 'R', text: '看到機器人、無人機、汽機車引擎或大型船艦運作時，我會想知道它們是怎麼構造的。' },
+            { id: 14, type: 'I', text: '當電腦、手機或軟體發生異常時，我會想自己上網查資料、一步步測試並解決問題。' },
+            { id: 15, type: 'A', text: '我對色彩搭配、彩妝造型、空間美學或手作工藝品有敏銳的觀察力與興趣。' },
+            { id: 16, type: 'S', text: '看到別人因為我的幫助而恢復健康、學會新東西或露出笑容，會讓我覺得很有價值。' },
+            { id: 17, type: 'E', text: '我敢在大家面前發表意見、上台簡報，甚至說服別人接受我的想法或提案。' },
+            { id: 18, type: 'C', text: '我喜歡學習外語單字文法、整理表格清單，或按部就班完成老師交代的任務。' },
+            // Round 4
+            { id: 19, type: 'R', text: '我喜歡親手料理食物、烘焙點心，享受從備料到做出成品的實作過程。' },
+            { id: 20, type: 'I', text: '我喜歡閱讀科技新知、AI人工智慧發展，或思考如何用科技改善生活問題。' },
+            { id: 21, type: 'A', text: '比起一成不變的標準答案，我更喜歡可以自由發揮想像力、沒有標準框架的作業。' },
+            { id: 22, type: 'S', text: '在團體中，我很容易察覺別人的情緒變化，並懂得用溫暖的方式與人溝通合作。' },
+            { id: 23, type: 'E', text: '我對商業新聞、品牌行銷、開店創業或投資理財的話題很有興趣。' },
+            { id: 24, type: 'C', text: '在執行任務前，我喜歡先確認清楚時間表、評分標準與每一個步驟細節。' },
+            // Round 5
+            { id: 25, type: 'R', text: '我對測量繪圖、建築構造、水電配線或機械零件加工等「硬實力技術」有興趣。' },
+            { id: 26, type: 'I', text: '做自然科實驗時，我喜歡記錄數據、分析實驗結果，並找出其中的規律。' },
+            { id: 27, type: 'A', text: '我喜歡欣賞電影動畫、遊戲美術、音樂表演，並會去研究它們的視覺或音效設計。' },
+            { id: 28, type: 'S', text: '未來工作時，我希望每天能與不同的人互動交流，而不是整天只面對冷冰冰的機器。' },
+            { id: 29, type: 'E', text: '我喜歡擔任社團幹部、班長或活動總召，享受帶領團隊達成目標的成就感。' },
+            { id: 30, type: 'C', text: '我覺得把複雜的帳目、數據或文書檔案分類歸檔得清清楚楚，是一件很療癒的事。' }
+        ];
+
+        // 4. 職場適應力現實條件檢核（4題）
+        const realityChecks = [
+            { id: 'rc1', label: '抗壓與輪班適應力', desc: '面對突發狀況或需要長時間站立、醫院／飯店輪班的工作環境，我覺得自己能調適。', tip: '適合醫護照護、餐旅管理領域' },
+            { id: 'rc2', label: '感官辨色與精細操作', desc: '我對色彩辨識敏銳（無色盲/色弱），且有耐心操作顯微鏡或細微零件。', tip: '醫檢、視光、牙技、護理、電子與設計科系的重要條件' },
+            { id: 'rc3', label: '外語與跨文化興趣', desc: '我喜歡看外國影集、聽外文歌，且敢開口與人用外語交流，未來想爭取海外實習。', tip: '適合外語群、國際貿易、餐旅觀光及護理國際班' },
+            { id: 'rc4', label: '手腦並用與工坊安全', desc: '我不怕弄髒雙手，願意遵守實驗室、廚房或機械工廠嚴格的安全規範。', tip: '適合工程機械、化工材料、食品烘焙與美容造型領域' }
+        ];
+
+        // 5. RIASEC 維度資訊與組合推薦對照
+        const riasecMeta = {
+            R: { name: 'R 實用型 (Realistic)', short: '動手實作與技術操作', color: 'bg-blue-500', desc: '你喜歡具體、動手操作的工作，重視實際成果與機械、工具或設備的運用，是典型的「技術實踐家」。', recommendedClusters: ['engineering', 'design-marine'] },
+            I: { name: 'I 研究型 (Investigative)', short: '邏輯分析與科學探索', color: 'bg-indigo-500', desc: '你具備好奇心與邏輯分析能力，喜歡觀察現象、解決複雜問題並探究背後的科學或技術原理。', recommendedClusters: ['cs-ai', 'medical', 'engineering'] },
+            A: { name: 'A 藝術型 (Artistic)', short: '美感創意與視覺設計', color: 'bg-purple-500', desc: '你擁有豐富想像力與審美直覺，喜歡透過視覺、影像、造型或空間設計表達自我，不喜歡一成不變。', recommendedClusters: ['design-marine', 'beauty-care'] },
+            S: { name: 'S 社會型 (Social)', short: '助人關懷與團隊互動', color: 'bg-rose-500', desc: '你溫暖、有同理心且樂於助人，善於傾聽與人際溝通，在照顧、教育或醫療服務中能發揮最大價值。', recommendedClusters: ['medical', 'beauty-care'] },
+            E: { name: 'E 企業型 (Enterprising)', short: '領導協調與商業行銷', color: 'bg-amber-500', desc: '你精力充沛、擅長溝通說服與組織規劃，對商業市場、活動企劃與團隊領導充滿熱情。', recommendedClusters: ['business', 'hospitality-food', 'language'] },
+            C: { name: 'C 事務型 (Conventional)', short: '條理精準與數據管理', color: 'bg-teal-500', desc: '你做事細心、有條理且重視精準度，擅長處理數據、財務會計、外語規範與系統化行政管理。', recommendedClusters: ['business', 'language', 'cs-ai'] }
+        };
+
+        // ==========================================
+        // 初始化與頁籤切換邏輯
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderClusterFilters();
+            renderClusters('all');
+            renderSchools(schoolsData);
+            renderQuiz();
+        });
+
+        function switchTab(tabId) {
+            // 隱藏所有分頁
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            // 移除所有按鈕 active 狀態
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('tab-active'));
+            
+            // 顯示目標分頁與啟用按鈕
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tabId}`).classList.add('tab-active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 分頁 1 邏輯：八大職群渲染與篩選
+        // ==========================================
+        function renderClusterFilters() {
+            const bar = document.getElementById('cluster-filter-bar');
+            clustersData.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'cluster-filter-btn bg-slate-100 hover:bg-teal-50 text-slate-700 px-3.5 py-2 rounded-full text-sm font-medium transition border border-slate-200';
+                btn.dataset.cluster = c.id;
+                btn.innerHTML = `${c.icon} ${c.name}`;
+                btn.onclick = () => filterClusters(c.id);
+                bar.appendChild(btn);
+            });
+        }
+
+        function filterClusters(clusterId) {
+            document.querySelectorAll('.cluster-filter-btn').forEach(btn => {
+                if (btn.dataset.cluster === clusterId) {
+                    btn.className = 'cluster-filter-btn bg-teal-600 text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm transition';
+                } else {
+                    btn.className = 'cluster-filter-btn bg-slate-100 hover:bg-teal-50 text-slate-700 px-3.5 py-2 rounded-full text-sm font-medium transition border border-slate-200';
+                }
+            });
+            renderClusters(clusterId);
+        }
+
+        function renderClusters(filterId) {
+            const container = document.getElementById('clusters-container');
+            container.innerHTML = '';
+            const list = filterId === 'all' ? clustersData : clustersData.filter(c => c.id === filterId);
+
+            list.forEach(c => {
+                const videoButtons = c.videos.map(v => `
+                    <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(v.query)}" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-between p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200/80 transition group text-xs sm:text-sm">
+                        <span class="flex items-center gap-2 font-medium">
+                            <span class="w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0 text-[10px]">▶</span>
+                            ${v.title}
+                        </span>
+                        <span class="text-rose-600 text-xs font-bold group-hover:translate-x-0.5 transition-transform shrink-0 ml-2">觀看影片 ↗</span>
+                    </a>
+                `).join('');
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-md transition';
+                card.innerHTML = `
+                    <div class="p-5 sm:p-6 space-y-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-3xl bg-slate-50 p-2.5 rounded-2xl border border-slate-100">${c.icon}</span>
+                                <div>
+                                    <h3 class="text-lg sm:text-xl font-bold text-slate-800">${c.name}</h3>
+                                    <span class="inline-block mt-1 text-xs font-bold px-2.5 py-0.5 rounded-md ${c.badgeColor}">
+                                        適合何倫碼：${c.riasec.join(' / ')} 型
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                                <div class="font-bold text-slate-700 mb-1">📌 代表科系：</div>
+                                <p class="text-slate-600 leading-relaxed">${c.departments}</p>
+                            </div>
+
+                            <div>
+                                <div class="font-bold text-teal-800 mb-1">🏫 主要招生學校：</div>
+                                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">${c.schools}</p>
+                            </div>
+
+                            <div>
+                                <div class="font-bold text-slate-700 mb-1">📚 未來核心專業科目：</div>
+                                <p class="text-slate-600 leading-relaxed">${c.subjects}</p>
+                            </div>
+
+                            <div>
+                                <div class="font-bold text-amber-800 mb-1">🏅 重要國家執照與技術士證照：</div>
+                                <p class="text-slate-600 leading-relaxed">${c.licenses}</p>
+                            </div>
+
+                            <div>
+                                <div class="font-bold text-indigo-800 mb-1">🚀 未來升學與就業發展：</div>
+                                <p class="text-slate-600 leading-relaxed">${c.career}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 行前探索技術影片區 -->
+                    <div class="bg-slate-50/80 px-5 sm:px-6 py-4 border-t border-slate-200/80 space-y-2">
+                        <div class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                            <span>🎬</span> 國中生行前探索：點選觀看相關技術教學影片（YouTube 搜尋）
+                        </div>
+                        <div class="space-y-2">
+                            ${videoButtons}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // 分頁 2 邏輯：全台 39 校篩選與渲染
+        // ==========================================
+        function filterSchools() {
+            const keyword = document.getElementById('school-search').value.trim().toLowerCase();
+            const type = document.getElementById('school-type').value;
+            const region = document.getElementById('school-region').value;
+            const exam = document.getElementById('school-exam').value;
+
+            const filtered = schoolsData.filter(s => {
+                const matchType = type === 'all' || s.type === type;
+                const matchRegion = region === 'all' || s.region === region;
+                
+                const hasNonExam = s.depts.some(d => !d.exam);
+                const matchExam = exam === 'all' || (exam === 'has-non-exam' && hasNonExam) || (exam === 'all-exam' && !hasNonExam);
+
+                const deptNames = s.depts.map(d => d.name).join(' ').toLowerCase();
+                const matchKeyword = !keyword || s.name.toLowerCase().includes(keyword) || s.city.toLowerCase().includes(keyword) || deptNames.includes(keyword);
+
+                return matchType && matchRegion && matchExam && matchKeyword;
+            });
+
+            document.getElementById('school-count').textContent = filtered.length;
+            renderSchools(filtered);
+        }
+
+        function renderSchools(list) {
+            const container = document.getElementById('schools-container');
+            container.innerHTML = '';
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-500">找不到符合條件的學校，請嘗試調整篩選條件或關鍵字。</div>`;
+                return;
+            }
+
+            list.forEach(s => {
+                const typeBadge = s.type === '國立' 
+                    ? 'bg-teal-600 text-white' 
+                    : 'bg-slate-200 text-slate-700';
+
+                const deptTags = s.depts.map(d => {
+                    if (d.exam) {
+                        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200" title="此科系有採計國中教育會考成績">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${d.name} <span class="text-[10px] text-amber-700">(採會考)</span>
+                        </span>`;
+                    } else {
+                        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200" title="此科系不採計會考成績">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${d.name} <span class="text-[10px] text-emerald-700 font-bold">(免會考)</span>
+                        </span>`;
+                    }
+                }).join('');
+
+                const card = document.createElement('div');
+                card.className = 'bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:border-teal-400 transition flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold px-2 py-0.5 rounded ${typeBadge}">${s.type}</span>
+                                    <span class="text-xs font-mono text-slate-400">代碼 ${s.code}</span>
+                                    <span class="text-xs text-slate-500">📍 ${s.city}</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-800 mt-1">${s.name}</h3>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="text-xs text-slate-400 block">優免一般生</span>
+                                <span class="text-base font-black text-teal-700">${s.quota} 名</span>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-slate-100">
+                            <div class="text-xs font-semibold text-slate-500 mb-2">招生科系與採計狀態：</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${deptTags}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // 分頁 3 邏輯：互動式 30 題性向測驗
+        // ==========================================
+        const scaleLabels = [
+            { val: 1, text: '非常不符合' },
+            { val: 2, text: '不太符合' },
+            { val: 3, text: '普通' },
+            { val: 4, text: '有點符合' },
+            { val: 5, text: '非常符合' }
+        ];
+
+        function renderQuiz() {
+            const qContainer = document.getElementById('quiz-questions-container');
+            qContainer.innerHTML = '';
+
+            quizQuestions.forEach((q, idx) => {
+                const optionsHtml = scaleLabels.map(opt => `
+                    <label class="flex-1 cursor-pointer">
+                        <input type="radio" name="q_${q.id}" value="${opt.val}" class="sr-only" onchange="updateQuizProgress()">
+                        <div class="likert-label likert-btn text-center py-2.5 px-1 sm:px-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-xs sm:text-sm font-medium select-none">
+                            <span class="block font-bold text-sm sm:text-base">${opt.val}</span>
+                            <span class="block text-[10px] sm:text-xs opacity-90">${opt.text}</span>
+                        </div>
+                    </label>
+                `).join('');
+
+                const qCard = document.createElement('div');
+                qCard.id = `q-card-${q.id}`;
+                qCard.className = 'bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 transition';
+                qCard.innerHTML = `
+                    <div class="flex items-start gap-3 mb-3.5">
+                        <span class="w-7 h-7 rounded-lg bg-teal-50 text-teal-700 font-bold text-sm flex items-center justify-center shrink-0 border border-teal-200">
+                            ${idx + 1}
+                        </span>
+                        <p class="text-slate-800 font-medium text-sm sm:text-base leading-relaxed pt-0.5">${q.text}</p>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5 sm:gap-2.5">
+                        ${optionsHtml}
+                    </div>
+                `;
+                qContainer.appendChild(qCard);
+            });
+
+            // 渲染 4 題職場適應力檢核
+            const rcContainer = document.getElementById('reality-checks-container');
+            rcContainer.innerHTML = '';
+            realityChecks.forEach(rc => {
+                const label = document.createElement('label');
+                label.className = 'cursor-pointer block';
+                label.innerHTML = `
+                    <input type="checkbox" id="${rc.id}" class="sr-only">
+                    <div class="check-label p-3.5 rounded-xl bg-white border border-amber-200/80 hover:border-amber-400 transition h-full flex flex-col justify-between">
+                        <div>
+                            <div class="font-bold text-sm flex items-center justify-between">
+                                <span>☑ ${rc.label}</span>
+                            </div>
+                            <p class="text-xs opacity-85 mt-1 leading-relaxed">${rc.desc}</p>
+                        </div>
+                        <span class="inline-block mt-2 text-[11px] opacity-75">👉 ${rc.tip}</span>
+                    </div>
+                `;
+                rcContainer.appendChild(label);
+            });
+        }
+
+        function updateQuizProgress() {
+            let answered = 0;
+            quizQuestions.forEach(q => {
+                const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+                if (checked) {
+                    answered++;
+                    document.getElementById(`q-card-${q.id}`).classList.remove('border-rose-400', 'bg-rose-50/30');
+                }
+            });
+            const pct = Math.round((answered / quizQuestions.length) * 100);
+            document.getElementById('quiz-progress-text').textContent = `${answered} / ${quizQuestions.length}`;
+            document.getElementById('quiz-progress-percent').textContent = `${pct}%`;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+        }
+
+        function autoFillQuiz() {
+            // 隨機模擬一組有明顯傾向的作答（例如偏向 S 與 I，或隨機兩型高分）
+            const types = ['R', 'I', 'A', 'S', 'E', 'C'];
+            const primary = types[Math.floor(Math.random() * types.length)];
+            let secondary = types[Math.floor(Math.random() * types.length)];
+            while (secondary === primary) {
+                secondary = types[Math.floor(Math.random() * types.length)];
+            }
+
+            quizQuestions.forEach(q => {
+                let val = 3;
+                if (q.type === primary) val = Math.random() > 0.3 ? 5 : 4;
+                else if (q.type === secondary) val = Math.random() > 0.4 ? 4 : 5;
+                else val = Math.floor(Math.random() * 3) + 1; // 1~3
+
+                const radio = document.querySelector(`input[name="q_${q.id}"][value="${val}"]`);
+                if (radio) radio.checked = true;
+            });
+
+            // 隨機勾選 2 項現實檢核
+            realityChecks.forEach((rc, i) => {
+                document.getElementById(rc.id).checked = (i % 2 === 0);
+            });
+
+            updateQuizProgress();
+            document.getElementById('quiz-alert-box').classList.add('hidden');
+            calculateQuizResult();
+        }
+
+        function resetQuiz() {
+            document.getElementById('aptitude-quiz-form').reset();
+            updateQuizProgress();
+            document.getElementById('quiz-result-section').classList.add('hidden');
+            document.getElementById('quiz-alert-box').classList.add('hidden');
+            document.querySelectorAll('[id^="q-card-"]').forEach(el => el.classList.remove('border-rose-400', 'bg-rose-50/30'));
+        }
+
+        function calculateQuizResult() {
+            const alertBox = document.getElementById('quiz-alert-box');
+            const scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+            let firstUnanswered = null;
+
+            quizQuestions.forEach(q => {
+                const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+                if (!checked) {
+                    if (!firstUnanswered) firstUnanswered = q.id;
+                    document.getElementById(`q-card-${q.id}`).classList.add('border-rose-400', 'bg-rose-50/30');
+                } else {
+                    scores[q.type] += parseInt(checked.value, 10);
+                }
+            });
+
+            if (firstUnanswered) {
+                alertBox.textContent = `⚠️ 還有題目尚未作答喔！請完成所有 30 道題目（已為您標示未作答題目）再查看分析報告。`;
+                alertBox.classList.remove('hidden');
+                document.getElementById(`q-card-${firstUnanswered}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            alertBox.classList.add('hidden');
+
+            // 排序找出最高分前兩碼
+            const sortedTypes = Object.keys(scores).sort((a, b) => scores[b] - scores[a]);
+            const top1 = sortedTypes[0];
+            const top2 = sortedTypes[1];
+
+            document.getElementById('result-code-title').textContent = `${top1}${top2} 型（${riasecMeta[top1].short} ＋ ${riasecMeta[top2].short}）`;
+            document.getElementById('result-code-subtitle').textContent = `主導特質：${riasecMeta[top1].name}（${scores[top1]}分）｜ 輔助特質：${riasecMeta[top2].name}（${scores[top2]}分）`;
+
+            // 渲染長條圖
+            const barsContainer = document.getElementById('result-bars-container');
+            barsContainer.innerHTML = '';
+            sortedTypes.forEach(t => {
+                const pct = Math.round((scores[t] / 25) * 100);
+                const barHtml = `
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span>${riasecMeta[t].name}</span>
+                            <span>${scores[t]} / 25 分</span>
+                        </div>
+                        <div class="w-full bg-teal-950/50 rounded-full h-3 overflow-hidden">
+                            <div class="${riasecMeta[t].color} h-3 rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+                barsContainer.innerHTML += barHtml;
+            });
+
+            // 渲染性格解析
+            document.getElementById('result-personality-desc').innerHTML = `
+                <strong>【主要特質】</strong>${riasecMeta[top1].desc}<br><br>
+                <strong>【輔助特質】</strong>${riasecMeta[top2].desc}
+            `;
+
+            // 渲染現實檢核回饋
+            const checkedReality = realityChecks.filter(rc => document.getElementById(rc.id).checked);
+            const rcFeedback = document.getElementById('result-reality-feedback');
+            if (checkedReality.length > 0) {
+                rcFeedback.innerHTML = `<strong class="text-teal-800 block mb-1">✅ 你的職場適應優勢：</strong>` + 
+                    checkedReality.map(rc => `<div>• 具備「${rc.label}」（${rc.tip}）</div>`).join('');
+            } else {
+                rcFeedback.innerHTML = `<span class="text-slate-400">💡 提示：若未來考慮醫護、餐旅或工程科系，可多留意辨色力與實習環境適應度。</span>`;
+            }
+
+            // 整合推薦職群（聯集 top1 與 top2 推薦的職群）
+            const recClusterIds = Array.from(new Set([...riasecMeta[top1].recommendedClusters, ...riasecMeta[top2].recommendedClusters]));
+            const recContainer = document.getElementById('result-recommendations-container');
+            recContainer.innerHTML = '';
+
+            recClusterIds.forEach(cid => {
+                const c = clustersData.find(item => item.id === cid);
+                if (!c) return;
+                const sampleVideo = c.videos[0];
+                const recCard = document.createElement('div');
+                recCard.className = 'p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-3';
+                recCard.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">${c.icon}</span>
+                            <h5 class="font-bold text-lg text-slate-800">${c.name}</h5>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-2"><strong>推薦科系：</strong>${c.departments}</p>
+                        <p class="text-xs text-teal-800"><strong>核心證照：</strong>${c.licenses}</p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-200/80 flex flex-wrap gap-2">
+                        <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(sampleVideo.query)}" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2 px-3 rounded-xl transition">
+                            ▶ 觀看入門技術影片
+                        </a>
+                        <button onclick="switchTab('clusters'); filterClusters('${c.id}');"
+                           class="bg-white hover:bg-teal-50 text-teal-700 border border-teal-200 text-xs font-bold py-2 px-3 rounded-xl transition">
+                            查看完整職群介紹
+                        </button>
+                    </div>
+                `;
+                recContainer.appendChild(recCard);
+            });
+
+            const resultSec = document.getElementById('quiz-result-section');
+            resultSec.classList.remove('hidden');
+            resultSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>
