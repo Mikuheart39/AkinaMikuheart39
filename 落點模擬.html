@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>115學年度雲林區・嘉義區國中教育會考免試入學規則暨落點模擬系統</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+            mono: ['"Inter"', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#1e1b4b',
+            },
+            teal: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* 自訂捲軸與動畫 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .tab-fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* 列印時隱藏導覽列與無關按鈕 */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .shadow-md, .shadow-lg, .shadow-xl { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- 頂部簡報主視覺橫幅 -->
+  <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 text-white shadow-lg relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/30 text-indigo-100 border border-indigo-400/30">
+              <i class="fa-solid fa-book-open mr-1.5"></i> 115學年度正式簡章解析版
+            </span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/30 text-teal-100 border border-teal-400/30">
+              <i class="fa-solid fa-location-dot mr-1.5"></i> 雲林就學區 ・ 嘉義就學區
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+            國中教育會考免試入學規則暨落點模擬系統
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-3xl">
+            完整收錄雲林區（滿分90分）與嘉義區（滿分82分）超額比序積分公式、特殊身分加分優待標準、公私立高中職招生名額與參考門檻，支援一鍵演示與即時落點分析。
+          </p>
+        </div>
+
+        <!-- 簡報操作工具列 -->
+        <div class="flex flex-wrap items-center gap-2.5 no-print shrink-0">
+          <button onclick="togglePresentationMode()" id="btn-present" class="inline-flex items-center px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition cursor-pointer">
+            <i class="fa-solid fa-display mr-2"></i><span>簡報放大字體</span>
+          </button>
+          <button onclick="window.print()" class="inline-flex items-center px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition cursor-pointer">
+            <i class="fa-solid fa-print mr-2"></i><span>列印 / 匯出PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 四大分頁導覽列 -->
+    <nav class="bg-slate-950/60 backdrop-blur-md border-t border-white/10 sticky top-0 z-30 no-print">
+      <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 sm:gap-2 py-2" role="tablist">
+          <button onclick="switchTab('tab-rules')" id="nav-tab-rules" role="tab" aria-selected="true"
+            class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm md:text-base font-bold transition-all bg-indigo-600 text-white shadow-md cursor-pointer">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span>1. 規則總覽與兩區比較</span>
+          </button>
+          <button onclick="switchTab('tab-yunlin')" id="nav-tab-yunlin" role="tab" aria-selected="false"
+            class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm md:text-base font-bold transition-all text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer">
+            <i class="fa-solid fa-school"></i>
+            <span>2. 雲林區高中職門檻</span>
+          </button>
+          <button onclick="switchTab('tab-chiayi')" id="nav-tab-chiayi" role="tab" aria-selected="false"
+            class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm md:text-base font-bold transition-all text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer">
+            <i class="fa-solid fa-building-columns"></i>
+            <span>3. 嘉義區高中職門檻</span>
+          </button>
+          <button onclick="switchTab('tab-sim')" id="nav-tab-sim" role="tab" aria-selected="false"
+            class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm md:text-base font-bold transition-all text-teal-200 hover:text-white hover:bg-teal-700/50 border border-teal-500/30 cursor-pointer">
+            <i class="fa-solid fa-calculator"></i>
+            <span>4. 會考比序落點模擬器</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 主內容區塊 -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- 分頁一：【規則總覽與兩區比較】 -->
+    <!-- ===================================================================== -->
+    <section id="tab-rules" class="tab-panel tab-fade-in space-y-8">
+
+      <!-- 重點指標速覽卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 雲林區卡片 -->
+        <div class="bg-white rounded-2xl shadow-md border-t-4 border-indigo-600 p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 mb-2">雲林就學區</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">115學年度雲林區免試入學</h2>
+              <p class="text-sm text-slate-500 mt-1">承辦學校：國立虎尾高級農工職業學校</p>
+            </div>
+            <div class="text-right bg-indigo-50 px-4 py-2.5 rounded-2xl border border-indigo-100 shrink-0">
+              <div class="text-xs font-semibold text-indigo-600">比序總積分滿分</div>
+              <div class="text-3xl font-black text-indigo-800 font-mono">90 <span class="text-sm font-bold">分</span></div>
+            </div>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-3 text-center">
+            <div class="bg-slate-50 rounded-xl p-2.5">
+              <div class="text-xs text-slate-500">會考積分上限</div>
+              <div class="text-lg font-extrabold text-slate-800 mt-0.5">30 分</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2.5">
+              <div class="text-xs text-slate-500">志願序滿分</div>
+              <div class="text-lg font-extrabold text-slate-800 mt-0.5">8 分 (前10)</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2.5">
+              <div class="text-xs text-slate-500">最多選填志願</div>
+              <div class="text-lg font-extrabold text-slate-800 mt-0.5">50 個</div>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-indigo-50/50 px-3.5 py-2.5 rounded-xl">
+            <span><i class="fa-solid fa-globe text-indigo-600 mr-1.5"></i>官方平台：<a href="https://ylc.entry.edu.tw" target="_blank" rel="noopener" class="font-semibold text-indigo-700 underline hover:text-indigo-900">https://ylc.entry.edu.tw</a></span>
+            <span><i class="fa-solid fa-calendar-check text-indigo-600 mr-1"></i>放榜：115/7/7 上午11時</span>
+          </div>
+        </div>
+
+        <!-- 嘉義區卡片 -->
+        <div class="bg-white rounded-2xl shadow-md border-t-4 border-teal-600 p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-50 text-teal-700 mb-2">嘉義就學區（嘉義縣市）</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">115學年度嘉義區免試入學</h2>
+              <p class="text-sm text-slate-500 mt-1">承辦學校：國立嘉義高級工業職業學校</p>
+            </div>
+            <div class="text-right bg-teal-50 px-4 py-2.5 rounded-2xl border border-teal-100 shrink-0">
+              <div class="text-xs font-semibold text-teal-600">比序總積分滿分</div>
+              <div class="text-3xl font-black text-teal-800 font-mono">82 <span class="text-sm font-bold">分</span></div>
+            </div>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-3 text-center">
+            <div class="bg-slate-50 rounded-xl p-2.5">
+              <div class="text-xs text-slate-500">會考積分上限</div>
+              <div class="text-lg font-extrabold text-slate-800 mt-0.5">27 分</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2.5">
+              <div class="text-xs text-slate-500">志願序滿分</div>
+              <div class="text-lg font-extrabold text-slate-800 mt-0.5">10 分 (前6)</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2.5">
+              <div class="text-xs text-slate-500">最多選填志願</div>
+              <div class="text-lg font-extrabold text-slate-800 mt-0.5">30 個</div>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-teal-50/50 px-3.5 py-2.5 rounded-xl">
+            <span><i class="fa-solid fa-globe text-teal-600 mr-1.5"></i>官方平台：<a href="https://cyc.entry.edu.tw" target="_blank" rel="noopener" class="font-semibold text-teal-700 underline hover:text-teal-900">https://cyc.entry.edu.tw</a></span>
+            <span><i class="fa-solid fa-calendar-check text-teal-600 mr-1"></i>放榜：115/7/7 上午11時</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. 核心制度詳細對照表 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="bg-slate-900 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h3 class="text-lg sm:text-xl font-bold flex items-center gap-2">
+            <i class="fa-solid fa-table-columns text-teal-400"></i>
+            <span>一、雲林區 vs 嘉義區核心計分制度對照表</span>
+          </h3>
+          <span class="text-xs text-slate-300">依據 115 學年度兩區核定簡章第陸章</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm sm:text-base">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 text-slate-700">
+                <th class="py-3.5 px-4 font-bold w-1/5 min-w-[130px]">比較項目</th>
+                <th class="py-3.5 px-4 font-bold w-2/5 min-w-[260px] text-indigo-900 bg-indigo-50/60">雲林區（滿分 90 分）</th>
+                <th class="py-3.5 px-4 font-bold w-2/5 min-w-[260px] text-teal-900 bg-teal-50/60">嘉義區（滿分 82 分）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-slate-800 bg-slate-50/50">承辦學校與網址</td>
+                <td class="py-3.5 px-4">
+                  <div class="font-semibold text-slate-900">國立虎尾高級農工職業學校</div>
+                  <div class="text-xs text-indigo-600 mt-0.5">https://ylc.entry.edu.tw（雲林縣及共同就學區）</div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="font-semibold text-slate-900">國立嘉義高級工業職業學校</div>
+                  <div class="text-xs text-teal-600 mt-0.5">https://cyc.entry.edu.tw（嘉義縣、嘉義市及共同區）</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-slate-800 bg-slate-50/50">志願選填數與計分</td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold text-xs mb-1">最多 50 個志願（滿分 8 分）</span>
+                  <ul class="text-xs sm:text-sm space-y-0.5 text-slate-700">
+                    <li>• 第 1～10 志願：<strong>8 分</strong>｜第 11～20 志願：<strong>7 分</strong></li>
+                    <li>• 第 21～30 志願：<strong>6 分</strong>｜第 31～40 志願：<strong>5 分</strong></li>
+                    <li>• 第 41～50 志願：<strong>4 分</strong>（普通科以校、職科以科計）</li>
+                  </ul>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-block px-2 py-0.5 rounded bg-teal-100 text-teal-800 font-bold text-xs mb-1">最多 30 個志願（滿分 10 分）</span>
+                  <ul class="text-xs sm:text-sm space-y-0.5 text-slate-700">
+                    <li>• 第 1～6 志願：<strong>10 分</strong>｜第 7～12 志願：<strong>9 分</strong></li>
+                    <li>• 第 13～18 志願：<strong>8 分</strong>｜第 19～24 志願：<strong>7 分</strong></li>
+                    <li>• 第 25～30 志願：<strong>6 分</strong>（皆以「科」為單位選填）</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-slate-800 bg-slate-50/50">國中教育會考計分</td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold text-xs mb-1">滿分 30 分（5科各6分，B級有細分）</span>
+                  <ul class="text-xs sm:text-sm space-y-1 text-slate-700">
+                    <li>• <strong>精熟 (A++、A+、A)</strong>：每科 <strong class="text-indigo-700">6 分</strong></li>
+                    <li>• <strong>基礎 (B++)</strong>：<strong class="text-indigo-700">5 分</strong>｜<strong>(B+)</strong>：<strong class="text-indigo-700">4.5 分</strong>｜<strong>(B)</strong>：<strong class="text-indigo-700">4 分</strong></li>
+                    <li>• <strong>待加強 (C)</strong>：每科 <strong class="text-indigo-700">2 分</strong></li>
+                    <li>• <strong>寫作測驗</strong>：不計入30分總分，換算等級（6級=A++…0級=C）併入第13關「不分科三等級四標示總數量」比序。</li>
+                    <li class="text-rose-600 text-xs">• 違規記點：每 1 點扣會考總積分 1%（<strong>0.3 分</strong>）。</li>
+                  </ul>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-block px-2 py-0.5 rounded bg-teal-100 text-teal-800 font-bold text-xs mb-1">滿分 27 分（5科25分 + 寫作2分）</span>
+                  <ul class="text-xs sm:text-sm space-y-1 text-slate-700">
+                    <li>• <strong>精熟 (A++、A+、A)</strong>：每科 <strong class="text-teal-700">5 分</strong></li>
+                    <li>• <strong>基礎 (B++、B+、B)</strong>：每科一律 <strong class="text-teal-700">3 分</strong></li>
+                    <li>• <strong>待加強 (C)</strong>：每科 <strong class="text-teal-700">1 分</strong></li>
+                    <li>• <strong>寫作測驗</strong>：6-5級分 <strong class="text-teal-700">2 分</strong>｜4-3級分 <strong class="text-teal-700">1.5 分</strong>｜2-1級分 <strong class="text-teal-700">1 分</strong>｜0級分 0 分。</li>
+                    <li class="text-rose-600 text-xs">• 違規記點：每 1 點扣會考積分 <strong>0.27 分</strong>。</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-slate-800 bg-slate-50/50">基本比序項目</td>
+                <td class="py-3.5 px-4 text-xs sm:text-sm space-y-1 text-slate-700">
+                  <div>• <strong>經濟弱勢</strong>（中低收或低收入戶）：<strong>1 分</strong></div>
+                  <div>• <strong>就近入學</strong>（符合本區/共同/變更就學區）：<strong>5 分</strong></div>
+                  <div>• <strong>出缺席紀錄</strong>（前5學期每學期無曠課1分）：<strong>5 分</strong></div>
+                  <div>• <strong>無記過紀錄</strong>（銷過後無警告5分；無小過1分）：<strong>5 分</strong></div>
+                  <div>• <strong>均衡學習</strong>（健體、藝術、綜合3領域各3分）：<strong>9 分</strong></div>
+                  <div>• <strong>偏遠小校</strong>（7班以下2分；8-12班以下1分）：<strong>2 分</strong></div>
+                </td>
+                <td class="py-3.5 px-4 text-xs sm:text-sm space-y-1 text-slate-700">
+                  <div>• <strong>扶助弱勢</strong>（限當年度低收入戶）：<strong>1 分</strong></div>
+                  <div>• <strong>均衡學習</strong>（健體、藝術、綜合、科技<strong>4領域</strong>前5學期平均及格或達丙等，各3分）：<strong>12 分</strong></div>
+                  <div>• <strong>適性輔導</strong>（志願群別與家長、導師、輔導教師意見相符各2分，綜高皆給分）：<strong>6 分</strong></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-slate-800 bg-slate-50/50">多元學習表現<br><span class="text-xs font-normal text-slate-500">（上限採計制）</span></td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-xs mb-1">三項合計上限採計 25 分</span>
+                  <ul class="text-xs sm:text-sm space-y-1 text-slate-700">
+                    <li>1. <strong>獎勵紀錄（上限15分）</strong>：大功4.5分、小功1.5分、嘉獎0.5分。</li>
+                    <li>2. <strong>競賽成績（上限9分）</strong>：國際1-4名/全國第1名7分、全國第2名6分、第3名5分、第4名至入選4分；全縣第1名3分、第2名2分、第3名1分、第4-6名0.5分。</li>
+                    <li>3. <strong>體適能（上限6分）</strong>：任一單項達門檻標準得3分（達2項即滿6分）。</li>
+                  </ul>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-xs mb-1">大水庫理論：原始40分任取 26 分即滿分</span>
+                  <ul class="text-xs sm:text-sm space-y-1 text-slate-700">
+                    <li>1. <strong>品德表現（上限12分）</strong>：無懲處基準<strong>6分</strong>起算，嘉獎+1、小功+3、大功+9（有小過未達大過3分，達大過0分）。</li>
+                    <li>2. <strong>服務學習（上限8分）</strong>：校內外志願服務每滿2小時給1分（滿16小時滿分）。</li>
+                    <li>3. <strong>體適能（上限10分）</strong>：4項達PR25各3分（最高9分）+ 同次總成績達銅質以上另加1分。</li>
+                    <li>4. <strong>競賽成績（上限10分）</strong>：全國第1名10分…佳作2分；縣市第1名5分…5-8名1分（團體賽折半）。</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. 超額比序同分關卡流程對照 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-5">
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-arrow-down-wide-short text-indigo-600"></i>
+              <span>二、超額比序同分關卡順次對照（簡報必講關鍵差異）</span>
+            </h3>
+            <p class="text-sm text-slate-500 mt-1">當報名人數超過招生名額且總積分相同時，依下列順序逐關比較；比至最後一關仍相同皆<strong>不抽籤</strong>，報主管機關核准增額錄取。</p>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 text-rose-800 px-3.5 py-2 rounded-xl text-xs font-bold shrink-0">
+            <i class="fa-solid fa-triangle-exclamation mr-1"></i> 注意分科順序：雲林「國英數自社」vs 嘉義「國數英自社」
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 雲林區 15 關 -->
+          <div class="bg-indigo-50/40 rounded-2xl p-5 border border-indigo-100">
+            <h4 class="font-extrabold text-indigo-950 text-base sm:text-lg mb-3 flex items-center justify-between">
+              <span><i class="fa-solid fa-1 text-indigo-600 mr-1.5"></i> 雲林區超額比序 15 關順次</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 bg-indigo-600 text-white rounded-full">先比多元品德・後比會考</span>
+            </h4>
+            <ol class="space-y-2 text-xs sm:text-sm text-slate-700">
+              <li class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-indigo-100/80">
+                <span class="font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded shrink-0">第 1 關</span>
+                <span><strong>總積分</strong>（最高 90 分）</span>
+              </li>
+              <li class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-indigo-100/80">
+                <span class="font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded shrink-0">第 2～7 關</span>
+                <span><strong>志願序</strong> → <strong>經濟弱勢</strong> → <strong>就近入學</strong> → <strong>出缺席</strong> → <strong>無記過</strong> → <strong>均衡學習</strong></span>
+              </li>
+              <li class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-indigo-100/80">
+                <span class="font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded shrink-0">第 8～11 關</span>
+                <span><strong>偏遠小校</strong> → <strong>獎勵紀錄</strong> → <strong>競賽成績</strong> → <strong>體適能</strong></span>
+              </li>
+              <li class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-indigo-100/80">
+                <span class="font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded shrink-0">第 12 關</span>
+                <span><strong>教育會考總積分</strong>（最高 30 分）</span>
+              </li>
+              <li class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-indigo-100/80">
+                <span class="font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded shrink-0">第 13 關</span>
+                <span><strong>不分科三等級四標示總數量（含寫作測驗換算）</strong>：依序比較 A++ ＞ A+ ＞ A ＞ B++ ＞ B+ ＞ B ＞ C 數量</span>
+              </li>
+              <li class="flex items-start gap-2 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+                <span class="font-mono font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded shrink-0">第 14 關</span>
+                <span><strong>會考單科成績比序</strong>：<strong class="text-indigo-800 underline">國文 → 英語 → 數學 → 自然 → 社會</strong></span>
+              </li>
+              <li class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-indigo-100/80">
+                <span class="font-mono font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded shrink-0">第 15 關</span>
+                <span>仍同分則<strong>不予抽籤</strong>，報主管機關核准增額錄取</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- 嘉義區 14 關 -->
+          <div class="bg-teal-50/40 rounded-2xl p-5 border border-teal-100">
+            <h4 class="font-extrabold text-teal-950 text-base sm:text-lg mb-3 flex items-center justify-between">
+              <span><i class="fa-solid fa-2 text-teal-600 mr-1.5"></i> 嘉義區超額比序 14 關順次</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 bg-teal-600 text-white rounded-full">三等級四標示換算數值總和</span>
+            </h4>
+            <ol class="space-y-2 text-xs sm:text-sm text-slate-700">
+              <li class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-teal-100/80">
+                <span class="font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded shrink-0">第 1 關</span>
+                <span><strong>總積分</strong>（最高 82 分）</span>
+              </li>
+              <li class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-teal-100/80">
+                <span class="font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded shrink-0">第 2～6 關</span>
+                <span><strong>志願序</strong> → <strong>均衡學習</strong> → <strong>適性輔導</strong> → <strong>多元學習表現(採計分)</strong> → <strong>會考表現積分(27分)</strong></span>
+              </li>
+              <li class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-teal-100/80">
+                <span class="font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded shrink-0">第 7～8 關</span>
+                <span>多元項下細比：<strong>品德表現</strong> → <strong>服務學習</strong></span>
+              </li>
+              <li class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-teal-100/80">
+                <span class="font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded shrink-0">第 9 關</span>
+                <span><strong>會考三等級四標示換算數值總和</strong>（A++=9、A+=8、A=7、B++=5、B+=4、B=3、C=1，滿分45）</span>
+              </li>
+              <li class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-teal-100/80">
+                <span class="font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded shrink-0">第 10 關</span>
+                <span><strong>會考三等級四標示數量</strong>：依序比較 A++ ＞ A+ ＞ A ＞ B++ ＞ B+ ＞ B ＞ C 數量</span>
+              </li>
+              <li class="flex items-start gap-2 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+                <span class="font-mono font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded shrink-0">第 11 關</span>
+                <span><strong>會考單科成績比序</strong>：<strong class="text-teal-800 underline">國文 → 數學 → 英語 → 自然 → 社會</strong></span>
+              </li>
+              <li class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-teal-100/80">
+                <span class="font-mono font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded shrink-0">第 12～14 關</span>
+                <span><strong>競賽成績</strong> → <strong>體適能</strong> → 仍同分則<strong>不予抽籤</strong>，報主管機關增額錄取</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 特殊身分學生升學優待標準 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-900 to-teal-800 text-white px-6 py-4">
+          <h3 class="text-lg sm:text-xl font-bold flex items-center gap-2">
+            <i class="fa-solid fa-award text-amber-300"></i>
+            <span>三、特殊身分學生升學優待標準（兩區簡章附錄二共通法規）</span>
+          </h3>
+        </div>
+        <div class="p-6 space-y-5">
+          <!-- 雙軌分發原則提示框 -->
+          <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-xl text-sm text-indigo-950">
+            <div class="font-extrabold mb-1"><i class="fa-solid fa-route mr-1.5 text-indigo-600"></i>特殊身分學生「雙軌分發」與「外加 2% 名額」核心原則：</div>
+            <p class="leading-relaxed">
+              1. <strong>先比一般名額（不加分）</strong>：特殊身分學生先以「原始超額比序總積分」與所有一般生共同比序，若達錄取標準則佔一般招生名額錄取。<br>
+              2. <strong>未錄取再比外加名額（加分優待）</strong>：若原始總分未達一般生錄取門檻，則啟動「加分後總積分」與同類特殊身分學生競爭<strong>各校原核定招生名額外加 2%（無條件進位）</strong>之外加名額（不佔一般生名額；經比序至最後一關仍相同者增額錄取，不受2%限制）。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="border border-slate-200 rounded-xl p-4 hover:border-indigo-300 transition bg-slate-50/40">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-extrabold text-slate-900">身心障礙生</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-indigo-100 text-indigo-800">+25%</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">領有身心障礙證明或鑑輔會鑑定證明者，超額比序總積分加 25% 計算，外加名額 2%。</p>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl p-4 hover:border-teal-300 transition bg-slate-50/40">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-extrabold text-slate-900">原住民生（取得族語認證）</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-teal-100 text-teal-800">+35%</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">具原住民身分且取得「原住民文化及語言能力證明」者，超額比序總積分加 35% 計算。</p>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl p-4 hover:border-teal-300 transition bg-slate-50/40">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-extrabold text-slate-900">原住民生（未獲族語認證）</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800">+10%</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">具原住民身分但尚未取得族語能力證明者，超額比序總積分加 10% 計算。</p>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl p-4 hover:border-indigo-300 transition bg-slate-50/40">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-extrabold text-slate-900">僑生 ／ 蒙藏生</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-indigo-100 text-indigo-800">+25%</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">超額比序總積分加 25% 計算（僑生優待以一次為限且僅適用畢業當年，不得申請進修部）。</p>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl p-4 hover:border-indigo-300 transition bg-slate-50/40">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-extrabold text-slate-900">派外人員／境外科技子女</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-100 text-amber-800">+10% ~ +25%</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">返國/來臺就讀未滿1學年 <strong>+25%</strong>；1學年以上未滿2學年 <strong>+15%</strong>；2學年以上未滿3學年 <strong>+10%</strong>。</p>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl p-4 hover:border-indigo-300 transition bg-slate-50/40">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-extrabold text-slate-900">退伍軍人（含替代役）</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-200 text-slate-800">+3% ~ +25%</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">依在營服役年資（3年以上至5年以上）及退伍時間（未滿1年至5年）加計 3%～25%；作戰/因公身心障礙退伍 +25%。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁二：【雲林區高中職與門檻一覽】 -->
+    <!-- ===================================================================== -->
+    <section id="tab-yunlin" class="tab-panel hidden tab-fade-in space-y-6">
+      <!-- 頂部說明與篩選器 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-600 text-white">雲林就學區（滿分90分）</span>
+              <span class="text-xs text-slate-500">日間部公立 10 校 ＋ 私立 10 校</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">雲林區高級中等學校招生科別與參考錄取門檻</h2>
+          </div>
+          <div class="text-xs text-slate-600 bg-amber-50 border border-amber-200 px-3.5 py-2.5 rounded-xl max-w-md">
+            <strong><i class="fa-solid fa-lightbulb text-amber-600 mr-1"></i>門檻判讀提示：</strong> 預估總積分係以「志願序8分＋多元與基本比序滿分52分（合計60分）＋會考積分（最高30分）」推算，並參酌歷年雲林區實際分發落點。
+          </div>
+        </div>
+
+        <!-- 篩選控制列 -->
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center no-print">
+          <!-- 公私立篩選 -->
+          <div class="md:col-span-4 flex flex-wrap gap-1.5" id="yl-pub-filter">
+            <button onclick="setFilter('yl', 'pub', 'all', this)" class="filter-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white cursor-pointer">全部 (20校)</button>
+            <button onclick="setFilter('yl', 'pub', '公立', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">公立 (10校)</button>
+            <button onclick="setFilter('yl', 'pub', '私立', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">私立 (10校)</button>
+          </div>
+          <!-- 學校類型篩選 -->
+          <div class="md:col-span-5 flex flex-wrap gap-1.5" id="yl-type-filter">
+            <button onclick="setFilter('yl', 'type', 'all', this)" class="filter-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-teal-600 text-white cursor-pointer">全部類型</button>
+            <button onclick="setFilter('yl', 'type', '普通高中', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">普通高中</button>
+            <button onclick="setFilter('yl', 'type', '技術型高中職', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">技術型(高職)</button>
+            <button onclick="setFilter('yl', 'type', '綜合高中', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">綜合高中</button>
+          </div>
+          <!-- 關鍵字搜尋 -->
+          <div class="md:col-span-3 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="yl-search" oninput="renderSchoolCards('yl')" placeholder="搜尋校名、科別（如電機、普通）..."
+              class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+        </div>
+      </div>
+
+      <!-- 雲林區學校卡片列表容器 -->
+      <div id="yl-schools-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- 雲林區：共同就學區與進修部補充卡片 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">
+        <div class="bg-white rounded-2xl shadow-sm border border-indigo-200 p-5">
+          <h3 class="font-extrabold text-indigo-950 text-base sm:text-lg flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-handshake-angle text-indigo-600"></i>
+            <span>雲林區「共同就學區」招生學校【日間部】</span>
+          </h3>
+          <p class="text-xs text-slate-500 mb-3">雲林特定鄉鎮國中畢業生可免辦理變更就學區，直接選填下列外縣市鄰近學校：</p>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <li class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div class="font-bold text-slate-900">國立北斗家商（彰化縣北斗鎮）</div>
+              <div class="text-slate-600 mt-0.5">招生：美容科3名、廣告設計1名、餐飲管理1名。<span class="text-indigo-700 font-medium">（限二崙鄉、西螺鎮、林內鄉國中）</span></div>
+            </li>
+            <li class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div class="font-bold text-slate-900">國立竹山高中（南投縣竹山鎮）</div>
+              <div class="text-slate-600 mt-0.5">招生：綜合高中15名、國貿6名、商經3名、廣設3名、多媒體3名、資處1名。<span class="text-indigo-700 font-medium">（限林內鄉國中）</span></div>
+            </li>
+            <li class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div class="font-bold text-slate-900">國立新港藝術高中 ／ 嘉義縣立永慶高中</div>
+              <div class="text-slate-600 mt-0.5">招生：新港藝高普通科10名、永慶高中普通科2名。<span class="text-indigo-700 font-medium">（限北港鎮、元長、水林、口湖、四湖鄉國中）</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-moon text-slate-600"></i>
+            <span>雲林區暨共同就學區「進修部」【夜間上課】</span>
+          </h3>
+          <p class="text-xs text-slate-500 mb-3">適合白天半工半讀或需夜間就讀之學生，錄取門檻彈性（5C多元達標即可錄取）：</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">公立</span>
+              <div class="font-bold text-slate-900 mt-1">國立西螺農工進修部</div>
+              <div class="text-slate-600">電機科（19名）</div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">公立</span>
+              <div class="font-bold text-slate-900 mt-1">國立斗六家商進修部</div>
+              <div class="text-slate-600">商業經營科（8名）</div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">私立</span>
+              <div class="font-bold text-slate-900 mt-1">私立大成商工進修部</div>
+              <div class="text-slate-600">餐飲管理科（38名）</div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">私立</span>
+              <div class="font-bold text-slate-900 mt-1">私立大德工商進修部</div>
+              <div class="text-slate-600">資料處理科（8名）</div>
+            </div>
+            <div class="sm:col-span-2 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded">共同就學區公立</span>
+              <span class="font-bold text-slate-900 ml-1">國立東石高中進修部（嘉義縣朴子市）</span>：食品科 4 名（限北港、元長、水林、口湖、四湖國中）。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁三：【嘉義區高中職與門檻一覽】 -->
+    <!-- ===================================================================== -->
+    <section id="tab-chiayi" class="tab-panel hidden tab-fade-in space-y-6">
+      <!-- 頂部說明與篩選器 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-600 text-white">嘉義就學區（滿分82分）</span>
+              <span class="text-xs text-slate-500">日間部公立 12 校 ＋ 私立 7 校</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">嘉義區高級中等學校招生科別與參考錄取門檻</h2>
+          </div>
+          <div class="text-xs text-slate-600 bg-teal-50 border border-teal-200 px-3.5 py-2.5 rounded-xl max-w-md">
+            <strong><i class="fa-solid fa-lightbulb text-teal-600 mr-1"></i>門檻判讀提示：</strong> 嘉義區滿分 82 分（志願10＋弱勢1＋均衡12＋適性6＋多元大水庫26＝非會考55分；會考25＋寫作2＝27分）。B++、B+、B 皆為 3 分，同分時比「三等級四標示換算數值總和（滿分45）」。
+          </div>
+        </div>
+
+        <!-- 篩選控制列 -->
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center no-print">
+          <!-- 公私立篩選 -->
+          <div class="md:col-span-4 flex flex-wrap gap-1.5" id="cy-pub-filter">
+            <button onclick="setFilter('cy', 'pub', 'all', this)" class="filter-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-teal-600 text-white cursor-pointer">全部 (19校)</button>
+            <button onclick="setFilter('cy', 'pub', '公立', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">公立 (12校)</button>
+            <button onclick="setFilter('cy', 'pub', '私立', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">私立 (7校)</button>
+          </div>
+          <!-- 學校類型篩選 -->
+          <div class="md:col-span-5 flex flex-wrap gap-1.5" id="cy-type-filter">
+            <button onclick="setFilter('cy', 'type', 'all', this)" class="filter-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white cursor-pointer">全部類型</button>
+            <button onclick="setFilter('cy', 'type', '普通高中', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">普通高中</button>
+            <button onclick="setFilter('cy', 'type', '技術型高中職', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">技術型(高職)</button>
+            <button onclick="setFilter('cy', 'type', '綜合高中', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">綜合高中</button>
+          </div>
+          <!-- 關鍵字搜尋 -->
+          <div class="md:col-span-3 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="cy-search" oninput="renderSchoolCards('cy')" placeholder="搜尋校名、科別（如嘉科、電機）..."
+              class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+          </div>
+        </div>
+      </div>
+
+      <!-- 嘉義區學校卡片列表容器 -->
+      <div id="cy-schools-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- 嘉義區：共同就學區與進修部補充卡片 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">
+        <div class="bg-white rounded-2xl shadow-sm border border-teal-200 p-5">
+          <h3 class="font-extrabold text-teal-950 text-base sm:text-lg flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-handshake-angle text-teal-600"></i>
+            <span>嘉義區「共同就學區」招生學校【日間部】</span>
+          </h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <li class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div class="font-bold text-slate-900">雲林縣共同區（4校）：北港高中、北港農工、文生高中、巨人高中</div>
+              <div class="text-slate-600 mt-0.5">限嘉義縣六腳、新港、民雄、溪口、大林、梅山、朴子、東石、太保、阿里山及雲林沿海5鄉鎮國中生選填。</div>
+            </li>
+            <li class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div class="font-bold text-slate-900">臺南市共同區（8校）：新營高中、後壁高中、白河商工、新營高工、玉井工商、私立南光、中信國際、明達高中</div>
+              <div class="text-slate-600 mt-0.5">限東石、布袋、義竹、朴子、鹿草、水上、中埔、大埔（及部分含嘉義市）國中畢業生選填。</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-moon text-slate-600"></i>
+            <span>嘉義區暨共同就學區「進修部」【夜間上課】</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded">公立</span>
+              <div class="font-bold text-slate-900 mt-1">國立嘉義高中進修部</div>
+              <div class="text-slate-600">普通科（56名）</div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded">公立</span>
+              <div class="font-bold text-slate-900 mt-1">國立嘉義高工進修部</div>
+              <div class="text-slate-600">機電/電圖/電子/電機/室設（各15名）</div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded">公立</span>
+              <div class="font-bold text-slate-900 mt-1">國立東石高中 ／ 嘉義家職進修部</div>
+              <div class="text-slate-600">東石食品科25名；嘉家美容科(女)6名</div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">私立／共同區</span>
+              <div class="font-bold text-slate-900 mt-1">私立東吳工家 ／ 臺南育德工家進修部</div>
+              <div class="text-slate-600">東吳餐飲10名；育德餐飲5名</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁四：【會考暨超額比序落點模擬器】 -->
+    <!-- ===================================================================== -->
+    <section id="tab-sim" class="tab-panel hidden tab-fade-in space-y-6">
+
+      <!-- 頂部就學區切換與一鍵情境演示列 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <!-- 就學區切換開關 -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">步驟 1：選擇報名免試就學區</label>
+            <div class="inline-flex rounded-xl bg-slate-100 p-1.5 border border-slate-200">
+              <button onclick="setSimDistrict('yl')" id="sim-dist-yl"
+                class="px-4 sm:px-6 py-2.5 rounded-lg text-sm sm:text-base font-extrabold transition-all bg-indigo-600 text-white shadow cursor-pointer">
+                <i class="fa-solid fa-location-dot mr-1.5"></i>雲林區（滿分 90 分）
+              </button>
+              <button onclick="setSimDistrict('cy')" id="sim-dist-cy"
+                class="px-4 sm:px-6 py-2.5 rounded-lg text-sm sm:text-base font-extrabold transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
+                <i class="fa-solid fa-location-dot mr-1.5"></i>嘉義區（滿分 82 分）
+              </button>
+            </div>
+          </div>
+
+          <!-- 一鍵情境範例按鈕（簡報演示神助手） -->
+          <div class="no-print">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-500 mr-1"></i>簡報演示・一鍵帶入學生範例：
+            </label>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="applyPreset('top5a')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer">
+                🏆 頂尖 5A 衝刺組
+              </button>
+              <button onclick="applyPreset('mid2a3b')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200 transition cursor-pointer">
+                🎯 國立高中穩健組 (2A3B)
+              </button>
+              <button onclick="applyPreset('voc5b')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 transition cursor-pointer">
+                🛠️ 國立高職熱門科 (5B++)
+              </button>
+              <button onclick="applyPreset('indigenous35')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition cursor-pointer">
+                ✨ 原住民語認證加分 (+35%)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 主計算區：左側輸入表單 / 右側即時總分與落點結果 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- 左側輸入區 (7欄) -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- 區塊 A：國中教育會考成績輸入 -->
+          <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold">A</span>
+                <span>國中教育會考成績（三等級四標示＋寫作）</span>
+              </h3>
+              <span id="exam-badge-summary" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">2A 3B | 標示總和 32</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">國文科</label>
+                <select id="grade-chi" onchange="recalculate()" class="grade-select w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                  <option value="A++">A++ (精熟)</option>
+                  <option value="A+" selected>A+ (精熟)</option>
+                  <option value="A">A (精熟)</option>
+                  <option value="B++">B++ (基礎)</option>
+                  <option value="B+">B+ (基礎)</option>
+                  <option value="B">B (基礎)</option>
+                  <option value="C">C (待加強)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">英語科</label>
+                <select id="grade-eng" onchange="recalculate()" class="grade-select w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                  <option value="A++">A++ (精熟)</option>
+                  <option value="A+">A+ (精熟)</option>
+                  <option value="A" selected>A (精熟)</option>
+                  <option value="B++">B++ (基礎)</option>
+                  <option value="B+">B+ (基礎)</option>
+                  <option value="B">B (基礎)</option>
+                  <option value="C">C (待加強)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">數學科</label>
+                <select id="grade-math" onchange="recalculate()" class="grade-select w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                  <option value="A++">A++ (精熟)</option>
+                  <option value="A+">A+ (精熟)</option>
+                  <option value="A">A (精熟)</option>
+                  <option value="B++" selected>B++ (基礎)</option>
+                  <option value="B+">B+ (基礎)</option>
+                  <option value="B">B (基礎)</option>
+                  <option value="C">C (待加強)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">自然科</label>
+                <select id="grade-sci" onchange="recalculate()" class="grade-select w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                  <option value="A++">A++ (精熟)</option>
+                  <option value="A+">A+ (精熟)</option>
+                  <option value="A">A (精熟)</option>
+                  <option value="B++" selected>B++ (基礎)</option>
+                  <option value="B+">B+ (基礎)</option>
+                  <option value="B">B (基礎)</option>
+                  <option value="C">C (待加強)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">社會科</label>
+                <select id="grade-soc" onchange="recalculate()" class="grade-select w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                  <option value="A++">A++ (精熟)</option>
+                  <option value="A+">A+ (精熟)</option>
+                  <option value="A">A (精熟)</option>
+                  <option value="B++">B++ (基礎)</option>
+                  <option value="B+" selected>B+ (基礎)</option>
+                  <option value="B">B (基礎)</option>
+                  <option value="C">C (待加強)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">寫作測驗</label>
+                <select id="grade-writing" onchange="recalculate()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                  <option value="6">6 級分</option>
+                  <option value="5" selected>5 級分</option>
+                  <option value="4">4 級分</option>
+                  <option value="3">3 級分</option>
+                  <option value="2">2 級分</option>
+                  <option value="1">1 級分</option>
+                  <option value="0">0 級分</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 違規記點扣分微調 -->
+            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slate-500" id="exam-rule-hint">雲林區計分：A=6, B++=5, B+=4.5, B=4, C=2（寫作不計入30分總分，併入第13關標示比序）</span>
+              <div class="flex items-center gap-2">
+                <label for="exam-penalty" class="font-semibold text-slate-600">會考違規記點：</label>
+                <select id="exam-penalty" onchange="recalculate()" class="rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold">
+                  <option value="0" selected>0 點 (無違規)</option>
+                  <option value="1">1 點</option>
+                  <option value="2">2 點</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 區塊 B1：雲林區比序項目表單 -->
+          <div id="form-yl" class="bg-white rounded-2xl shadow-md border border-indigo-200 p-5 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="text-base sm:text-lg font-extrabold text-indigo-950 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold">B</span>
+                <span>雲林區超額比序積分項目（最高 60 分）</span>
+              </h3>
+              <button onclick="setFullNonExam('yl')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 underline cursor-pointer">一鍵設為一般生滿分(52分)</button>
+            </div>
+
+            <!-- 基本比序 6 項 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">1. 志願序 (最高8分)</label>
+                <select id="yl-wish" onchange="recalculate()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
+                  <option value="8" selected>第 1～10 志願 (8分)</option>
+                  <option value="7">第 11～20 志願 (7分)</option>
+                  <option value="6">第 21～30 志願 (6分)</option>
+                  <option value="5">第 31～40 志願 (5分)</option>
+                  <option value="4">第 41～50 志願 (4分)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">2. 經濟弱勢 (最高1分)</label>
+                <select id="yl-econ" onchange="recalculate()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
+                  <option value="0" selected>一般身分 (0分)</option>
+                  <option value="1">低收 / 中低收入戶 (1分)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">3. 就近入學 (最高5分)</label>
+                <select id="yl-nearby" onchange="recalculate()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
+                  <option value="5" selected>符合本區/共同/變更區 (5分)</option>
+                  <option value="0">不符合 (0分)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">4. 出缺席無曠課 (最高5分)</label>
+                <select id="yl-attend" onchange="recalculate()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
+                  <option value="5" selected>5 學期均無曠課 (5分)</option>
+                  <option value="4">4 學期無曠課 (4分)</option>
+                  <option value="3">3 學期無曠課 (3分)</option>
+                  <option value="2">2 學期無曠課 (2分)</option>
+                  <option value="1">1 學期無曠課 (1分)</option>
+                  <option value="0">0 學期 (0分)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">5. 無記過紀錄 (最高5分)</label>
+                <select id="yl-conduct" onchange="recalculate()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
+                  <option value="5" selected>銷過後無警告以上 (5分)</option>
+                  <option value="1">銷過後無小過以上 (1分)</option>
+                  <option value="0">仍有小過以上紀錄 (0分)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">6. 均衡學習 3領域 (最高9分)</label>
+                <select id="yl-balance" onchange="recalculate()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
+                  <option value="9" selected>3 領域均及格 (9分)</option>
+                  <option value="6">2 領域及格 (6分)</option>
+                  <option value="3">1 領域及格 (3分)</option>
+                  <option value="0">0 領域 (0分)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">7. 偏遠小校 (最高2分)</label>
+                <select id="yl-remote" onchange="recalculate()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
+                  <option value="0" selected>非偏遠小校 (0分)</option>
+                  <option value="1">8～12 班以下 (1分)</option>
+                  <option value="2">7 班以下 (2分)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 多元學習三項合計上限25分 -->
+            <div class="bg-indigo-50/70 rounded-xl p-4 border border-indigo-100 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-extrabold text-indigo-950">8～10. 獎勵紀錄 ＋ 競賽成績 ＋ 體適能（三項合計最高採計 25 分）</span>
+                <span id="yl-multi-badge" class="px-2.5 py-0.5 rounded-full text-xs font-black bg-indigo-600 text-white">採計 25 / 25 分</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-white p-3 rounded-xl border border-indigo-100">
+                  <div class="text-xs font-bold text-slate-700 mb-1.5">獎勵紀錄 (上限15分)</div>
+                  <div class="grid grid-cols-3 gap-1.5 text-center">
+                    <div>
+                      <span class="text-[11px] text-slate-500 block">大功(4.5)</span>
+                      <input type="number" id="yl-merit-big" min="0" max="10" value="1" oninput="recalculate()" class="w-full border border-slate-300 rounded-lg px-1.5 py-1 text-center text-sm font-bold">
+                    </div>
+                    <div>
+                      <span class="text-[11px] text-slate-500 block">小功(1.5)</span>
+                      <input type="number" id="yl-merit-mid" min="0" max="20" value="4" oninput="recalculate()" class="w-full border border-slate-300 rounded-lg px-1.5 py-1 text-center text-sm font-bold">
+                    </div>
+                    <div>
+                      <span class="text-[11px] text-slate-500 block">嘉獎(0.5)</span>
+                      <input type="number" id="yl-merit-sm" min="0" max="40" value="9" oninput="recalculate()" class="w-full border border-slate-300 rounded-lg px-1.5 py-1 text-center text-sm font-bold">
+                    </div>
+                  </div>
+                  <div class="text-[11px] text-right text-indigo-700 font-bold mt-1" id="yl-merit-sub">小計：15.0 分</div>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl border border-indigo-100">
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">競賽成績 (上限9分)</label>
+                  <select id="yl-comp" onchange="recalculate()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs sm:text-sm font-bold">
+                    <option value="9">採計達上限 (9分)</option>
+                    <option value="7">國際1-4名 / 全國第1名 (7分)</option>
+                    <option value="6">全國第2名 (6分)</option>
+                    <option value="5">全國第3名 (5分)</option>
+                    <option value="4" selected>全國第4名至入選 (4分)</option>
+                    <option value="3">全縣第1名 (3分)</option>
+                    <option value="2">全縣第2名 (2分)</option>
+                    <option value="1">全縣第3名 (1分)</option>
+                    <option value="0.5">全縣第4-6名 (0.5分)</option>
+                    <option value="0">無競賽加分 (0分)</option>
+                  </select>
+                  <div class="text-[11px] text-slate-500 mt-1.5">多項獲獎可累計至上限 9 分</div>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl border border-indigo-100">
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">體適能檢測 (上限6分)</label>
+                  <select id="yl-fitness" onchange="recalculate()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs sm:text-sm font-bold">
+                    <option value="6" selected>2 項以上達門檻 (6分)</option>
+                    <option value="3">1 項達門檻標準 (3分)</option>
+                    <option value="0">未達門檻標準 (0分)</option>
+                  </select>
+                  <div class="text-[11px] text-slate-500 mt-1.5">任一單項達門檻標準得 3 分</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 區塊 B2：嘉義區比序項目表單 -->
+          <div id="form-cy" class="hidden bg-white rounded-2xl shadow-md border border-teal-200 p-5 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="text-base sm:text-lg font-extrabold text-teal-950 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center text-xs font-bold">B</span>
+                <span>嘉義區超額比序積分項目（最高 55 分）</span>
+              </h3>
+              <button onclick="setFullNonExam('cy')" class="text-xs font-bold text-teal-600 hover:text-teal-800 underline cursor-pointer">一鍵設為一般生滿分(54分)</button>
+            </div>
+
+            <!-- 嘉義基本比序 4 項 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">1. 志願序 (最高10分)</label>
+                <select id="cy-wish" onchange="recalculate()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
+                  <option value="10" selected>第 1～6 志願 (10分)</option>
+                  <option value="9">第 7～12 志願 (9分)</option>
+                  <option value="8">第 13～18 志願 (8分)</option>
+                  <option value="7">第 19～24 志願 (7分)</option>
+                  <option value="6">第 25～30 志願 (6分)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">2. 扶助弱勢 (最高1分)</label>
+                <select id="cy-econ" onchange="recalculate()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
+                  <option value="0" selected>非低收入戶 (0分)</option>
+                  <option value="1">當年度低收入戶 (1分)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">3. 均衡學習 4領域 (最高12分)</label>
+                <select id="cy-balance" onchange="recalculate()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
+                  <option value="12" selected>4 領域均及格 (12分)</option>
+                  <option value="9">3 領域及格 (9分)</option>
+                  <option value="6">2 領域及格 (6分)</option>
+                  <option value="3">1 領域及格 (3分)</option>
+                  <option value="0">0 領域 (0分)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">4. 適性輔導相符度 (最高6分)</label>
+                <select id="cy-guidance" onchange="recalculate()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
+                  <option value="6" selected>家長/導師/輔導均相符 (6分)</option>
+                  <option value="4">任 2 項意見相符 (4分)</option>
+                  <option value="2">任 1 項意見相符 (2分)</option>
+                  <option value="0">均不相符 (0分)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 嘉義多元學習表現大水庫 (原始40分任取26分) -->
+            <div class="bg-teal-50/70 rounded-xl p-4 border border-teal-100 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-extrabold text-teal-950">5. 多元學習表現大水庫（原始滿分 40 分，任取 26 分即滿分）</span>
+                <span id="cy-multi-badge" class="px-2.5 py-0.5 rounded-full text-xs font-black bg-teal-600 text-white">採計 26 / 26 分</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- 品德表現 -->
+                <div class="bg-white p-3 rounded-xl border border-teal-100">
+                  <div class="flex justify-between items-center mb-1.5">
+                    <span class="text-xs font-bold text-slate-700">品德表現 (上限12分)</span>
+                    <span class="text-xs font-bold text-teal-700" id="cy-moral-sub">12 分</span>
+                  </div>
+                  <select id="cy-moral-base" onchange="recalculate()" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold mb-2">
+                    <option value="6" selected>無懲處/銷過後無懲處 (基準 6 分起算)</option>
+                    <option value="3">銷過後仍有懲處但未達大過 (固定 3 分)</option>
+                    <option value="0">累積達一次大過以上 (固定 0 分)</option>
+                  </select>
+                  <div class="grid grid-cols-3 gap-1.5 text-center">
+                    <div>
+                      <span class="text-[10px] text-slate-500 block">大功(+9)</span>
+                      <input type="number" id="cy-merit-big" min="0" max="5" value="0" oninput="recalculate()" class="w-full border border-slate-300 rounded px-1 py-0.5 text-center text-xs font-bold">
+                    </div>
+                    <div>
+                      <span class="text-[10px] text-slate-500 block">小功(+3)</span>
+                      <input type="number" id="cy-merit-mid" min="0" max="10" value="1" oninput="recalculate()" class="w-full border border-slate-300 rounded px-1 py-0.5 text-center text-xs font-bold">
+                    </div>
+                    <div>
+                      <span class="text-[10px] text-slate-500 block">嘉獎(+1)</span>
+                      <input type="number" id="cy-merit-sm" min="0" max="20" value="3" oninput="recalculate()" class="w-full border border-slate-300 rounded px-1 py-0.5 text-center text-xs font-bold">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 服務學習 -->
+                <div class="bg-white p-3 rounded-xl border border-teal-100">
+                  <div class="flex justify-between items-center mb-1.5">
+                    <span class="text-xs font-bold text-slate-700">服務學習 (上限8分)</span>
+                    <span class="text-xs font-bold text-teal-700" id="cy-service-sub">8 分</span>
+                  </div>
+                  <label class="block text-[11px] text-slate-500 mb-1">累計服務學習時數（每滿 2 小時給 1 分）：</label>
+                  <input type="number" id="cy-service-hrs" min="0" max="100" value="16" oninput="recalculate()"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold">
+                  <div class="text-[11px] text-slate-500 mt-1">滿 16 小時即達上限 8 分</div>
+                </div>
+
+                <!-- 體適能 -->
+                <div class="bg-white p-3 rounded-xl border border-teal-100">
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">體適能檢測 (上限10分)</label>
+                  <select id="cy-fitness" onchange="recalculate()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold">
+                    <option value="10" selected>3項以上達PR25 + 銅質以上 (10分)</option>
+                    <option value="9">3～4項達PR25 / 身障重大傷病 (9分)</option>
+                    <option value="6">2 項達PR25中等標準 (6分)</option>
+                    <option value="3">1 項達PR25中等標準 (3分)</option>
+                    <option value="0">未達標準 (0分)</option>
+                  </select>
+                </div>
+
+                <!-- 競賽成績 -->
+                <div class="bg-white p-3 rounded-xl border border-teal-100">
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">競賽成績 (上限10分)</label>
+                  <select id="cy-comp" onchange="recalculate()" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold">
+                    <option value="10">全國第1名 / 累計滿分 (10分)</option>
+                    <option value="8">全國第3名 (8分)</option>
+                    <option value="5">縣市第1名 (5分)</option>
+                    <option value="4">縣市第2名 (4分)</option>
+                    <option value="3" selected>縣市第3名 / 全國第8名 (3分)</option>
+                    <option value="2">縣市第4名 / 全國佳作 (2分)</option>
+                    <option value="1">縣市第5-8名或佳作 (1分)</option>
+                    <option value="0">無競賽成績 (0分)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 區塊 C：特殊身分加分優待設定 -->
+          <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2 mb-3">
+              <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs font-bold">C</span>
+              <span>特殊身分升學優待加分（附錄二法規）</span>
+            </h3>
+            <select id="special-status" onchange="recalculate()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-amber-500">
+              <option value="0" selected>一般生（無特殊身分加分，佔一般招生名額）</option>
+              <option value="0.35">原住民生 — 取得原住民族語能力認證（總積分 +35%，外加2%名額）</option>
+              <option value="0.10">原住民生 — 未取得族語能力認證（總積分 +10%，外加2%名額）</option>
+              <option value="0.25">身心障礙生（領有身障證明或鑑輔會鑑定，總積分 +25%，外加2%名額）</option>
+              <option value="0.25">僑生 ／ 蒙藏生（總積分 +25%，外加2%名額）</option>
+              <option value="0.25">派外人員子女 ／ 境外科技人才子女 — 返國/來臺未滿1學年（+25%）</option>
+              <option value="0.15">派外人員子女 ／ 境外科技人才子女 — 1學年以上未滿2學年（+15%）</option>
+              <option value="0.10">派外人員子女 ／ 境外科技人才子女 — 2學年以上未滿3學年（+10%）</option>
+              <option value="0.25">退伍軍人 — 在營5年以上退伍未滿1年 / 作戰因公身障（+25%）</option>
+              <option value="0.05">退伍軍人 — 義務役法定役期退伍未滿3年（+5%）</option>
+            </select>
+            <p class="text-xs text-slate-500 mt-2">
+              <i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>若選擇特殊身分，系統將自動顯示「原始總積分」與「加分優待後總積分」，並以加分後總積分比對各校外加名額落點。
+            </p>
+          </div>
+        </div>
+
+        <!-- 右側即時積分儀表板與四大落點結果 (5欄) -->
+        <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-20">
+          <!-- 總分計分卡 -->
+          <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl shadow-xl p-6 border border-indigo-800/60">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-300" id="res-dist-label">雲林區免試入學試算結果</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/10 text-teal-300" id="res-max-label">滿分 90 分</span>
+            </div>
+
+            <div class="flex items-baseline justify-between gap-4 my-2">
+              <div>
+                <div class="text-xs text-slate-300">原始超額比序總積分</div>
+                <div class="text-4xl sm:text-5xl font-black font-mono tracking-tight text-white mt-1" id="res-raw-total">83.5</div>
+              </div>
+              <div id="res-bonus-box" class="hidden text-right bg-amber-500/20 border border-amber-400/40 rounded-xl px-3.5 py-2">
+                <div class="text-xs font-bold text-amber-300" id="res-bonus-tag">優待加分後 (+35%)</div>
+                <div class="text-2xl sm:text-3xl font-black font-mono text-amber-300" id="res-bonus-total">112.73</div>
+              </div>
+            </div>
+
+            <!-- 細項進度條與拆解 -->
+            <div class="mt-4 pt-4 border-t border-white/15 grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-white/5 rounded-xl p-3">
+                <div class="text-slate-400">國中教育會考積分</div>
+                <div class="text-lg font-extrabold text-teal-300 font-mono mt-0.5" id="res-exam-score">23.5 / 30 分</div>
+              </div>
+              <div class="bg-white/5 rounded-xl p-3">
+                <div class="text-slate-400">志願序＋多元基本比序</div>
+                <div class="text-lg font-extrabold text-indigo-300 font-mono mt-0.5" id="res-nonexam-score">60.0 / 60 分</div>
+              </div>
+            </div>
+
+            <div class="mt-3 text-xs text-slate-300 bg-white/5 rounded-xl px-3 py-2 flex items-center justify-between">
+              <span>同分比序關鍵指標：</span>
+              <span class="font-bold text-white" id="res-tiebreaker">2A 3B (1A+ 1A 2B++ 1B+)</span>
+            </div>
+          </div>
+
+          <!-- 選填策略小叮嚀 -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed" id="res-strategy-box">
+            <!-- JS 動態填入建議 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 下方全寬：四大分級落點校系推薦矩陣 -->
+      <div class="space-y-4 pt-2">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-bullseye text-teal-600"></i>
+            <span>模擬落點校系分級總覽（依預估錄取積分自動配對）</span>
+          </h3>
+          <span class="text-xs text-slate-500">正值 (+分) 代表您的積分高於預估門檻；負值 (-分) 代表低於預估門檻</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+          <!-- 1. 夢幻衝刺區 -->
+          <div class="bg-white rounded-2xl shadow-md border-t-4 border-amber-500 flex flex-col">
+            <div class="p-4 border-b border-slate-100 bg-amber-50/50">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-amber-900 text-base">🎯 夢幻衝刺區</h4>
+                <span id="count-dream" class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900">0 校</span>
+              </div>
+              <p class="text-xs text-amber-700 mt-1">門檻高於您 0.5 ～ 3.5 分，建議排前幾志願拼拼看！</p>
+            </div>
+            <div id="list-dream" class="p-3.5 space-y-2.5 flex-grow max-h-[460px] overflow-y-auto"></div>
+          </div>
+
+          <!-- 2. 理想落點區 -->
+          <div class="bg-white rounded-2xl shadow-md border-t-4 border-emerald-600 flex flex-col">
+            <div class="p-4 border-b border-slate-100 bg-emerald-50/50">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-emerald-900 text-base">✅ 理想落點區（主力）</h4>
+                <span id="count-ideal" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900">0 校</span>
+              </div>
+              <p class="text-xs text-emerald-700 mt-1">積分落於門檻區間內，錄取機率高，最適合當主力志願。</p>
+            </div>
+            <div id="list-ideal" class="p-3.5 space-y-2.5 flex-grow max-h-[460px] overflow-y-auto"></div>
+          </div>
+
+          <!-- 3. 安全保底區 -->
+          <div class="bg-white rounded-2xl shadow-md border-t-4 border-sky-600 flex flex-col">
+            <div class="p-4 border-b border-slate-100 bg-sky-50/50">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-sky-900 text-base">🛡️ 安全保底區</h4>
+                <span id="count-safe" class="px-2 py-0.5 rounded-full text-xs font-bold bg-sky-200 text-sky-900">0 校</span>
+              </div>
+              <p class="text-xs text-sky-700 mt-1">您的積分明顯高於該校門檻，務必選填數校避免落榜。</p>
+            </div>
+            <div id="list-safe" class="p-3.5 space-y-2.5 flex-grow max-h-[460px] overflow-y-auto"></div>
+          </div>
+
+          <!-- 4. 門檻較高區 -->
+          <div class="bg-white rounded-2xl shadow-md border-t-4 border-slate-400 flex flex-col">
+            <div class="p-4 border-b border-slate-100 bg-slate-50">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-slate-700 text-base">⚠️ 門檻較高區</h4>
+                <span id="count-hard" class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">0 校</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">門檻高於您 3.5 分以上，除非超額名額大幅釋出否則較難錄取。</p>
+            </div>
+            <div id="list-hard" class="p-3.5 space-y-2.5 flex-grow max-h-[460px] overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- 頁尾註記 -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 mt-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>
+        資料來源：115學年度雲林區（國立虎尾農工編印）暨嘉義區（國立嘉義高工編印）高級中等學校免試入學簡章。
+      </div>
+      <div class="text-slate-500">
+        ※ 參考錄取門檻係依歷年各校招生名額與實際分發落點推估，實際錄取標準仍以當年度各區免試入學委員會分發結果為準。
+      </div>
+    </div>
+  </footer>
+
+  <!-- 核心資料與互動邏輯腳本 -->
+  <script>
+    // =========================================================================
+    // 1. 雲林區 20 校完整資料庫（依據 115 學年度簡章 P.17-P.21 + 歷年參考門檻）
+    // =========================================================================
+    const yunlinSchools = [
+      // 公立 10 校
+      {
+        id: 'yl-01', name: '國立斗六高級中學', pub: '公立', type: '普通高中',
+        city: '雲林縣斗六市', totalQuota: 457, tags: ['含數理資優班28人', '雲林第一志願'],
+        depts: [
+          { name: '普通科（含數理資優班28人）', quota: 457, refExam: '2A3B++ ～ 3A2B', minScore: 76.0, maxScore: 78.0 }
+        ]
+      },
+      {
+        id: 'yl-02', name: '國立虎尾高級中學', pub: '公立', type: '普通高中',
+        city: '雲林縣虎尾鎮', totalQuota: 424, tags: ['含數理資優班28人', '指標國立高中'],
+        depts: [
+          { name: '普通科（含數理資優班28人）', quota: 424, refExam: '2A3B+ ～ 3A2B', minScore: 75.0, maxScore: 77.0 }
+        ]
+      },
+      {
+        id: 'yl-03', name: '國立斗六高級家事商業職業學校', pub: '公立', type: '技術型高中職',
+        city: '雲林縣斗六市', totalQuota: 279, tags: ['優質商管設計家政'],
+        depts: [
+          { name: '應用英語科 / 資料處理科 / 國際貿易科', quota: 186, refExam: '1A4B ～ 5B++', minScore: 72.0, maxScore: 75.0 },
+          { name: '廣告設計科 / 幼兒保育科', quota: 93, refExam: '5B+ ～ 5B', minScore: 70.0, maxScore: 73.0 }
+        ]
+      },
+      {
+        id: 'yl-04', name: '國立虎尾高級農工職業學校', pub: '公立', type: '技術型高中職',
+        city: '雲林縣虎尾鎮', totalQuota: 324, tags: ['115免試承辦學校', '產特免學雜費'],
+        depts: [
+          { name: '電機科(62) / 商業經營科(31) / 電腦機械製圖科(31)', quota: 124, refExam: '1A4B ～ 5B++', minScore: 72.0, maxScore: 75.0 },
+          { name: '機械科(31) / 建築科(25) / 食品加工科(62) / 生機科(21) / 畜保科[產特](19)', quota: 158, refExam: '5B ～ 4B1C', minScore: 68.0, maxScore: 72.0 }
+        ]
+      },
+      {
+        id: 'yl-05', name: '國立西螺高級農工職業學校', pub: '公立', type: '綜合高中',
+        city: '雲林縣西螺鎮', totalQuota: 387, tags: ['綜合高中9學程', '產特免學雜費'],
+        depts: [
+          { name: '綜合高中(152：自然/社會/電子/電機/機械/汽車/化工/食品/應英) / 電機(30) / 電子(30)', quota: 212, refExam: '5B+ ～ 5B', minScore: 70.0, maxScore: 73.0 },
+          { name: '機械(30) / 生機(30) / 汽車(30) / 化工(30) / 食品(30) / 畜保[產特](25)', quota: 175, refExam: '4B1C ～ 5B', minScore: 66.0, maxScore: 70.0 }
+        ]
+      },
+      {
+        id: 'yl-06', name: '國立北港高級中學', pub: '公立', type: '普通高中',
+        city: '雲林縣北港鎮', totalQuota: 256, tags: ['參與完全免試', '普高＋職科雙軌'],
+        depts: [
+          { name: '普通科', quota: 155, refExam: '1A4B ～ 5B++', minScore: 71.0, maxScore: 74.0 },
+          { name: '室內空間設計(28) / 觀光(28) / 商經(15) / 資處(15) / 應英(15)', quota: 101, refExam: '4B1C ～ 5B', minScore: 65.0, maxScore: 70.0 }
+        ]
+      },
+      {
+        id: 'yl-07', name: '國立北港高級農工職業學校', pub: '公立', type: '技術型高中職',
+        city: '雲林縣北港鎮', totalQuota: 266, tags: ['參與完全免試', '3科產特免學雜費'],
+        depts: [
+          { name: '電機科(44) / 資訊科(24) / 電子科(31)', quota: 99, refExam: '4B1C ～ 5B', minScore: 66.0, maxScore: 70.0 },
+          { name: '建築(62) / 機械(28) / 化工(14) / 農機[產特](23) / 畜保[產特](25) / 農場[產特](15)', quota: 167, refExam: '3B2C ～ 5B', minScore: 62.0, maxScore: 67.0 }
+        ]
+      },
+      {
+        id: 'yl-08', name: '國立土庫高級商工職業學校', pub: '公立', type: '技術型高中職',
+        city: '雲林縣土庫鎮', totalQuota: 171, tags: ['參與完全免試', '商管設計特色'],
+        depts: [
+          { name: '資料處理科(62) / 商業經營科(36)', quota: 98, refExam: '4B1C ～ 5B', minScore: 66.0, maxScore: 70.0 },
+          { name: '廣告設計科(31) / 美工科(31) / 會計事務科(11)', quota: 73, refExam: '3B2C ～ 4B1C', minScore: 62.0, maxScore: 67.0 }
+        ]
+      },
+      {
+        id: 'yl-09', name: '雲林縣立斗南高級中學', pub: '公立', type: '普通高中',
+        city: '雲林縣斗南鎮', totalQuota: 110, tags: ['縣立完全中學'],
+        depts: [
+          { name: '普通科', quota: 110, refExam: '5B+ ～ 5B', minScore: 69.0, maxScore: 73.0 }
+        ]
+      },
+      {
+        id: 'yl-10', name: '雲林縣立麥寮高級中學', pub: '公立', type: '普通高中',
+        city: '雲林縣麥寮鄉', totalQuota: 78, tags: ['縣立完全中學'],
+        depts: [
+          { name: '普通科', quota: 78, refExam: '4B1C ～ 5B', minScore: 65.0, maxScore: 70.0 }
+        ]
+      },
+      // 私立 10 校
+      {
+        id: 'yl-11', name: '雲林縣私立正心高級中學', pub: '私立', type: '普通高中',
+        city: '雲林縣斗六市', totalQuota: 135, tags: ['雲林指標私校', '直升比例高'],
+        depts: [
+          { name: '普通科', quota: 135, refExam: '2A3B ～ 3A2B', minScore: 74.0, maxScore: 77.0 }
+        ]
+      },
+      {
+        id: 'yl-12', name: '揚子學校財團法人雲林縣揚子高級中等學校', pub: '私立', type: '普通高中',
+        city: '雲林縣虎尾鎮', totalQuota: 157, tags: ['私校升學班特色'],
+        depts: [
+          { name: '普通科', quota: 157, refExam: '5B ～ 1A4B', minScore: 68.0, maxScore: 73.0 }
+        ]
+      },
+      {
+        id: 'yl-13', name: '維多利亞學校財團法人雲林縣維多利亞實驗高級中學', pub: '私立', type: '普通高中',
+        city: '雲林縣斗六市', totalQuota: 60, tags: ['雙語國際實驗特色'],
+        depts: [
+          { name: '普通科', quota: 60, refExam: '5B ～ 1A4B', minScore: 68.0, maxScore: 73.0 }
+        ]
+      },
+      {
+        id: 'yl-14', name: '福智學校財團法人雲林縣福智高級中等學校', pub: '私立', type: '普通高中',
+        city: '雲林縣古坑鄉', totalQuota: 30, tags: ['全住宿品格教育'],
+        depts: [
+          { name: '普通科', quota: 30, refExam: '4B1C ～ 5B', minScore: 65.0, maxScore: 71.0 }
+        ]
+      },
+      {
+        id: 'yl-15', name: '雲林縣私立永年高級中學', pub: '私立', type: '普通高中',
+        city: '雲林縣土庫鎮', totalQuota: 38, tags: ['參與完全免試'],
+        depts: [
+          { name: '普通科', quota: 38, refExam: '3B2C ～ 5B', minScore: 62.0, maxScore: 68.0 }
+        ]
+      },
+      {
+        id: 'yl-16', name: '雲林縣私立文生高級中學', pub: '私立', type: '普通高中',
+        city: '雲林縣四湖鄉', totalQuota: 33, tags: ['海線優質私校'],
+        depts: [
+          { name: '普通科', quota: 33, refExam: '3B2C ～ 5B', minScore: 62.0, maxScore: 68.0 }
+        ]
+      },
+      {
+        id: 'yl-17', name: '雲林縣私立巨人高級中學', pub: '私立', type: '綜合高中',
+        city: '雲林縣北港鎮', totalQuota: 70, tags: ['衛護化工特色綜高'],
+        depts: [
+          { name: '綜合高中（自然/社會/衛護化工/幼老福利/資訊應用/觀光餐飲）', quota: 70, refExam: '3B2C ～ 5B', minScore: 62.0, maxScore: 69.0 }
+        ]
+      },
+      {
+        id: 'yl-18', name: '義峰學校財團法人雲林縣義峰高級中學', pub: '私立', type: '技術型高中職',
+        city: '雲林縣林內鄉', totalQuota: 67, tags: ['參與完全免試', '照服產特免學雜費'],
+        depts: [
+          { name: '照顧服務科[產特](24) / 餐飲管理科(24) / 多媒體動畫科(19)', quota: 67, refExam: '5C以上多元達標即可', minScore: 50.0, maxScore: 58.0 }
+        ]
+      },
+      {
+        id: 'yl-19', name: '雲林縣私立大成高級商工職業學校', pub: '私立', type: '技術型高中職',
+        city: '雲林縣虎尾鎮', totalQuota: 111, tags: ['參與完全免試', '照服產特免學雜費'],
+        depts: [
+          { name: '汽車科(34) / 資訊科(34) / 照顧服務科[產特](43)', quota: 111, refExam: '5C以上多元達標即可', minScore: 50.0, maxScore: 58.0 }
+        ]
+      },
+      {
+        id: 'yl-20', name: '雲林縣私立大德工業商業職業學校', pub: '私立', type: '技術型高中職',
+        city: '雲林縣斗南鎮', totalQuota: 129, tags: ['實務技能導向'],
+        depts: [
+          { name: '資訊科(43) / 電子商務科(43) / 餐飲管理科(43)', quota: 129, refExam: '5C以上多元達標即可', minScore: 50.0, maxScore: 58.0 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 嘉義區 19 校完整資料庫（依據 115 學年度簡章 P.22-P.25 + 歷年參考門檻）
+    // =========================================================================
+    const chiayiSchools = [
+      // 公立 12 校
+      {
+        id: 'cy-01', name: '國立嘉科實驗高級中等學校', pub: '公立', type: '普通高中',
+        city: '嘉義市西區(暫借嘉大新民校區)', totalQuota: 75, tags: ['嘉義區最高標', '科學園區實驗中學'],
+        depts: [
+          { name: '普通科', quota: 75, refExam: '4A1B++ ～ 5A', minScore: 79.0, maxScore: 81.0 }
+        ]
+      },
+      {
+        id: 'cy-02', name: '國立嘉義高級中學', pub: '公立', type: '普通高中',
+        city: '嘉義市東區', totalQuota: 531, tags: ['傳統第一志願', '男516名・女15名'],
+        depts: [
+          { name: '普通科（男516名、女15名）', quota: 531, refExam: '1A4B(2+以上) ～ 2A3B', minScore: 72.5, maxScore: 75.0 }
+        ]
+      },
+      {
+        id: 'cy-03', name: '國立嘉義女子高級中學', pub: '公立', type: '普通高中',
+        city: '嘉義市西區', totalQuota: 470, tags: ['傳統指標女中', '女454名・男16名'],
+        depts: [
+          { name: '普通科（女454名、男16名）', quota: 470, refExam: '1A4B(4+以上) ～ 2A3B', minScore: 72.5, maxScore: 75.0 }
+        ]
+      },
+      {
+        id: 'cy-04', name: '國立嘉義高級工業職業學校', pub: '公立', type: '綜合高中',
+        city: '嘉義市東區', totalQuota: 488, tags: ['115免試承辦學校', '全國頂尖工科'],
+        depts: [
+          { name: '綜合高中(95) / 電機科(59) / 電子科(59)', quota: 213, refExam: '1A4B ～ 5B++', minScore: 71.5, maxScore: 74.0 },
+          { name: '化工(59) / 機械(59) / 製圖(29) / 建築(29) / 室內空間設計(29)', quota: 205, refExam: '5B+ ～ 5B', minScore: 70.5, maxScore: 72.5 },
+          { name: '汽車科(43) / 電機空調科(29)', quota: 72, refExam: '4B1C ～ 5B', minScore: 68.5, maxScore: 71.0 }
+        ]
+      },
+      {
+        id: 'cy-05', name: '國立嘉義高級商業職業學校', pub: '公立', type: '技術型高中職',
+        city: '嘉義市東區', totalQuota: 423, tags: ['指標國立高商', '設普通科128名'],
+        depts: [
+          { name: '普通科', quota: 128, refExam: '1A4B ～ 5B++', minScore: 72.0, maxScore: 74.0 },
+          { name: '國貿(90) / 商經(60) / 資處(60) / 廣設(60) / 應英(25)', quota: 295, refExam: '5B+ ～ 5B', minScore: 70.5, maxScore: 72.5 }
+        ]
+      },
+      {
+        id: 'cy-06', name: '國立華南高級商業職業學校', pub: '公立', type: '技術型高中職',
+        city: '嘉義市東區', totalQuota: 428, tags: ['10大專業職科', '設普通科128名'],
+        depts: [
+          { name: '普通科', quota: 128, refExam: '5B++ ～ 1A4B', minScore: 71.5, maxScore: 73.5 },
+          { name: '商經/國貿/資處/電商/航管/應英/應日/美工/廣設/觀光（各30名）', quota: 300, refExam: '5B ～ 4B1C', minScore: 69.0, maxScore: 71.5 }
+        ]
+      },
+      {
+        id: 'cy-07', name: '國立嘉義高級家事職業學校', pub: '公立', type: '技術型高中職',
+        city: '嘉義市東區', totalQuota: 216, tags: ['參與完全免試', '家政餐旅名校'],
+        depts: [
+          { name: '餐飲管理科(60) / 食品科(60) / 幼兒保育科(40)', quota: 160, refExam: '5B ～ 4B1C', minScore: 69.0, maxScore: 71.0 },
+          { name: '時尚造型科(44) / 流行服飾科(12)', quota: 56, refExam: '4B1C ～ 3B2C', minScore: 67.0, maxScore: 70.0 }
+        ]
+      },
+      {
+        id: 'cy-08', name: '國立新港藝術高級中學', pub: '公立', type: '普通高中',
+        city: '嘉義縣新港鄉', totalQuota: 90, tags: ['參與完全免試', '藝術人文特色'],
+        depts: [
+          { name: '普通科', quota: 90, refExam: '5B ～ 1A4B', minScore: 70.5, maxScore: 73.0 }
+        ]
+      },
+      {
+        id: 'cy-09', name: '嘉義縣立永慶高級中學', pub: '公立', type: '普通高中',
+        city: '嘉義縣太保市', totalQuota: 56, tags: ['縣立完全中學', '鄰近高鐵與嘉科'],
+        depts: [
+          { name: '普通科', quota: 56, refExam: '5B ～ 1A4B', minScore: 70.5, maxScore: 73.0 }
+        ]
+      },
+      {
+        id: 'cy-10', name: '嘉義縣立竹崎高級中學', pub: '公立', type: '普通高中',
+        city: '嘉義縣竹崎鄉', totalQuota: 50, tags: ['縣立完全中學'],
+        depts: [
+          { name: '普通科', quota: 50, refExam: '4B1C ～ 5B', minScore: 68.5, maxScore: 71.0 }
+        ]
+      },
+      {
+        id: 'cy-11', name: '國立東石高級中學', pub: '公立', type: '普通高中',
+        city: '嘉義縣朴子市', totalQuota: 116, tags: ['參與完全免試', '海線指標國立高中'],
+        depts: [
+          { name: '普通科(30) / 電機科(60)', quota: 90, refExam: '4B1C ～ 5B', minScore: 68.5, maxScore: 71.0 },
+          { name: '食品加工科(12) / 機械科(11) / 汽車科(3)', quota: 26, refExam: '3B2C ～ 4B1C', minScore: 66.0, maxScore: 69.0 }
+        ]
+      },
+      {
+        id: 'cy-12', name: '國立民雄高級農工職業學校', pub: '公立', type: '技術型高中職',
+        city: '嘉義縣民雄鄉', totalQuota: 104, tags: ['參與完全免試'],
+        depts: [
+          { name: '電機科(21) / 機械科(21) / 食品加工科(21)', quota: 63, refExam: '4B1C ～ 5B', minScore: 68.0, maxScore: 70.5 },
+          { name: '汽車科(21) / 生物產業機電科(10) / 園藝科(10)', quota: 41, refExam: '3B2C ～ 4B1C', minScore: 65.0, maxScore: 68.5 }
+        ]
+      },
+      // 私立 7 校
+      {
+        id: 'cy-13', name: '嘉義縣私立協同高級中學', pub: '私立', type: '普通高中',
+        city: '嘉義縣民雄鄉', totalQuota: 104, tags: ['嘉義指標私校', '直升比例高'],
+        depts: [
+          { name: '普通科', quota: 104, refExam: '2A3B ～ 3A2B', minScore: 73.0, maxScore: 76.0 }
+        ]
+      },
+      {
+        id: 'cy-14', name: '嘉義市私立輔仁高級中學', pub: '私立', type: '普通高中',
+        city: '嘉義市東區', totalQuota: 121, tags: ['參與完全免試'],
+        depts: [
+          { name: '普通科', quota: 121, refExam: '4B1C ～ 5B', minScore: 67.0, maxScore: 71.0 }
+        ]
+      },
+      {
+        id: 'cy-15', name: '嘉義市私立興華高級中學', pub: '私立', type: '普通高中',
+        city: '嘉義市東區', totalQuota: 158, tags: ['參與完全免試', '餐旅群試辦以群招生'],
+        depts: [
+          { name: '普通科', quota: 55, refExam: '4B1C ～ 5B', minScore: 67.0, maxScore: 71.0 },
+          { name: '餐旅群[觀光/餐飲試辦以群招生](82) / 資料處理科(21)', quota: 103, refExam: '2B3C ～ 4B1C', minScore: 63.0, maxScore: 68.0 }
+        ]
+      },
+      {
+        id: 'cy-16', name: '嘉義市私立嘉華高級中學', pub: '私立', type: '普通高中',
+        city: '嘉義市東區', totalQuota: 44, tags: ['參與完全免試'],
+        depts: [
+          { name: '普通科', quota: 44, refExam: '3B2C ～ 5B', minScore: 66.0, maxScore: 70.0 }
+        ]
+      },
+      {
+        id: 'cy-17', name: '嘉義市私立宏仁高級中學', pub: '私立', type: '普通高中',
+        city: '嘉義市東區', totalQuota: 15, tags: ['參與完全免試'],
+        depts: [
+          { name: '普通科', quota: 15, refExam: '3B2C ～ 5B', minScore: 66.0, maxScore: 70.0 }
+        ]
+      },
+      {
+        id: 'cy-18', name: '嘉義市私立立仁高級中學', pub: '私立', type: '綜合高中',
+        city: '嘉義市東區', totalQuota: 64, tags: ['參與完全免試', '綜合高中4學程'],
+        depts: [
+          { name: '綜合高中（自然/社會/應用日語/幼兒保育學程）', quota: 64, refExam: '2B3C ～ 4B1C', minScore: 63.0, maxScore: 68.0 }
+        ]
+      },
+      {
+        id: 'cy-19', name: '嘉義市私立東吳高級工業家事職業學校', pub: '私立', type: '技術型高中職',
+        city: '嘉義市東區', totalQuota: 197, tags: ['參與完全免試', '多元技職群科'],
+        depts: [
+          { name: '觀光(43) / 餐飲(39) / 資訊(24) / 資處(24) / 幼保(24) / 表藝(24) / 時尚(19)', quota: 197, refExam: '5C以上多元達標即可', minScore: 52.0, maxScore: 60.0 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. 狀態管理與分頁切換
+    // =========================================================================
+    const filterState = {
+      yl: { pub: 'all', type: 'all' },
+      cy: { pub: 'all', type: 'all' }
+    };
+    let currentSimDistrict = 'yl';
+    let isPresentation = false;
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'bg-teal-600', 'text-white', 'shadow-md');
+        btn.classList.add('text-slate-300');
+        btn.setAttribute('aria-selected', 'false');
+      });
+
+      const activeBtn = document.getElementById('nav-' + tabId);
+      activeBtn.classList.remove('text-slate-300');
+      activeBtn.classList.add(tabId === 'tab-sim' ? 'bg-teal-600' : 'bg-indigo-600', 'text-white', 'shadow-md');
+      activeBtn.setAttribute('aria-selected', 'true');
+    }
+
+    function togglePresentationMode() {
+      isPresentation = !isPresentation;
+      const htmlEl = document.documentElement;
+      const btnText = document.querySelector('#btn-present span');
+      if (isPresentation) {
+        htmlEl.style.fontSize = '18px';
+        btnText.textContent = '恢復標準字體';
+      } else {
+        htmlEl.style.fontSize = '16px';
+        btnText.textContent = '簡報放大字體';
+      }
+    }
+
+    // =========================================================================
+    // 4. 分頁二 & 分頁三：學校卡片渲染與篩選
+    // =========================================================================
+    function setFilter(dist, key, value, btnEl) {
+      filterState[dist][key] = value;
+      const group = btnEl.parentElement;
+      group.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('active', 'bg-indigo-600', 'bg-teal-600', 'text-white');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      btnEl.classList.remove('bg-slate-100', 'text-slate-700');
+      btnEl.classList.add('active', key === 'pub' ? (dist === 'yl' ? 'bg-indigo-600' : 'bg-teal-600') : (dist === 'yl' ? 'bg-teal-600' : 'bg-indigo-600'), 'text-white');
+      renderSchoolCards(dist);
+    }
+
+    function renderSchoolCards(dist) {
+      const data = dist === 'yl' ? yunlinSchools : chiayiSchools;
+      const container = document.getElementById(dist + '-schools-container');
+      const keyword = document.getElementById(dist + '-search').value.trim().toLowerCase();
+      const { pub, type } = filterState[dist];
+
+      const filtered = data.filter(school => {
+        if (pub !== 'all' && school.pub !== pub) return false;
+        if (type !== 'all' && school.type !== type) return false;
+        if (keyword) {
+          const matchName = school.name.toLowerCase().includes(keyword);
+          const matchCity = school.city.toLowerCase().includes(keyword);
+          const matchDept = school.depts.some(d => d.name.toLowerCase().includes(keyword));
+          const matchTag = school.tags.some(t => t.toLowerCase().includes(keyword));
+          if (!matchName && !matchCity && !matchDept && !matchTag) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200 text-slate-500">
+            <i class="fa-solid fa-folder-open text-3xl mb-2 text-slate-300"></i>
+            <p class="font-bold">找不到符合篩選條件的學校，請嘗試清除關鍵字或切換篩選器。</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(school => {
+        const isPublic = school.pub === '公立';
+        const pubBadgeClass = isPublic
+          ? 'bg-indigo-100 text-indigo-800 border-indigo-200'
+          : 'bg-amber-100 text-amber-800 border-amber-200';
+        const borderAccent = isPublic ? 'border-l-indigo-600' : 'border-l-amber-500';
+
+        const tagsHtml = school.tags.map(t =>
+          `<span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-600">${t}</span>`
+        ).join(' ');
+
+        const deptsHtml = school.depts.map(d => `
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <div class="font-bold text-slate-800 text-xs sm:text-sm">${d.name}</div>
+              <div class="text-xs text-slate-500 mt-0.5">115免試招生：<strong class="text-slate-700">${d.quota} 名</strong> ｜ 參考會考：<strong class="text-indigo-700">${d.refExam}</strong></div>
+            </div>
+            <div class="shrink-0 sm:text-right">
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold bg-white border border-slate-200 text-slate-900 shadow-2xs">
+                預估 <span class="text-teal-700 font-mono">${d.minScore}～${d.maxScore}</span> 分
+              </span>
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <article class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200 border-l-4 ${borderAccent} p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold border ${pubBadgeClass}">${school.pub}</span>
+                  <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-teal-50 text-teal-800">${school.type}</span>
+                </div>
+                <span class="text-xs text-slate-500"><i class="fa-solid fa-location-dot mr-1"></i>${school.city}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${school.name}</h3>
+              <div class="flex flex-wrap gap-1.5 mt-2">${tagsHtml}</div>
+            </div>
+            <div class="space-y-2">${deptsHtml}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. 分頁四：會考暨超額比序落點模擬器核心引擎
+    // =========================================================================
+    function setSimDistrict(dist) {
+      currentSimDistrict = dist;
+      const btnYl = document.getElementById('sim-dist-yl');
+      const btnCy = document.getElementById('sim-dist-cy');
+      const formYl = document.getElementById('form-yl');
+      const formCy = document.getElementById('form-cy');
+
+      if (dist === 'yl') {
+        btnYl.className = 'px-4 sm:px-6 py-2.5 rounded-lg text-sm sm:text-base font-extrabold transition-all bg-indigo-600 text-white shadow cursor-pointer';
+        btnCy.className = 'px-4 sm:px-6 py-2.5 rounded-lg text-sm sm:text-base font-extrabold transition-all text-slate-600 hover:text-slate-900 cursor-pointer';
+        formYl.classList.remove('hidden');
+        formCy.classList.add('hidden');
+        document.getElementById('exam-rule-hint').textContent = '雲林區計分：A=6, B++=5, B+=4.5, B=4, C=2（寫作不計入30分總分，併入第13關標示比序）';
+      } else {
+        btnCy.className = 'px-4 sm:px-6 py-2.5 rounded-lg text-sm sm:text-base font-extrabold transition-all bg-teal-600 text-white shadow cursor-pointer';
+        btnYl.className = 'px-4 sm:px-6 py-2.5 rounded-lg text-sm sm:text-base font-extrabold transition-all text-slate-600 hover:text-slate-900 cursor-pointer';
+        formCy.classList.remove('hidden');
+        formYl.classList.add('hidden');
+        document.getElementById('exam-rule-hint').textContent = '嘉義區計分：A=5, B=3, C=1；寫作6-5級2分, 4-3級1.5分, 2-1級1分（B++與B於第9關換算數值總和比序）';
+      }
+      recalculate();
+    }
+
+    function setFullNonExam(dist) {
+      if (dist === 'yl') {
+        document.getElementById('yl-wish').value = '8';
+        document.getElementById('yl-nearby').value = '5';
+        document.getElementById('yl-attend').value = '5';
+        document.getElementById('yl-conduct').value = '5';
+        document.getElementById('yl-balance').value = '9';
+        document.getElementById('yl-merit-big').value = '1';
+        document.getElementById('yl-merit-mid').value = '4';
+        document.getElementById('yl-merit-sm').value = '9';
+        document.getElementById('yl-comp').value = '4';
+        document.getElementById('yl-fitness').value = '6';
+      } else {
+        document.getElementById('cy-wish').value = '10';
+        document.getElementById('cy-balance').value = '12';
+        document.getElementById('cy-guidance').value = '6';
+        document.getElementById('cy-moral-base').value = '6';
+        document.getElementById('cy-merit-mid').value = '1';
+        document.getElementById('cy-merit-sm').value = '3';
+        document.getElementById('cy-service-hrs').value = '16';
+        document.getElementById('cy-fitness').value = '10';
+        document.getElementById('cy-comp').value = '3';
+      }
+      recalculate();
+    }
+
+    function applyPreset(type) {
+      if (type === 'top5a') {
+        document.getElementById('grade-chi').value = 'A++';
+        document.getElementById('grade-eng').value = 'A++';
+        document.getElementById('grade-math').value = 'A+';
+        document.getElementById('grade-sci').value = 'A+';
+        document.getElementById('grade-soc').value = 'A';
+        document.getElementById('grade-writing').value = '5';
+        document.getElementById('special-status').value = '0';
+        setFullNonExam(currentSimDistrict);
+      } else if (type === 'mid2a3b') {
+        document.getElementById('grade-chi').value = 'A+';
+        document.getElementById('grade-eng').value = 'A';
+        document.getElementById('grade-math').value = 'B++';
+        document.getElementById('grade-sci').value = 'B++';
+        document.getElementById('grade-soc').value = 'B+';
+        document.getElementById('grade-writing').value = '5';
+        document.getElementById('special-status').value = '0';
+        setFullNonExam(currentSimDistrict);
+      } else if (type === 'voc5b') {
+        document.getElementById('grade-chi').value = 'B++';
+        document.getElementById('grade-eng').value = 'B++';
+        document.getElementById('grade-math').value = 'B+';
+        document.getElementById('grade-sci').value = 'B++';
+        document.getElementById('grade-soc').value = 'B+';
+        document.getElementById('grade-writing').value = '4';
+        document.getElementById('special-status').value = '0';
+        setFullNonExam(currentSimDistrict);
+      } else if (type === 'indigenous35') {
+        document.getElementById('grade-chi').value = 'B+';
+        document.getElementById('grade-eng').value = 'B';
+        document.getElementById('grade-math').value = 'B';
+        document.getElementById('grade-sci').value = 'B';
+        document.getElementById('grade-soc').value = 'C';
+        document.getElementById('grade-writing').value = '4';
+        document.getElementById('special-status').value = '0.35';
+        setFullNonExam(currentSimDistrict);
+      }
+      recalculate();
+    }
+
+    function recalculate() {
+      const grades = [
+        document.getElementById('grade-chi').value,
+        document.getElementById('grade-eng').value,
+        document.getElementById('grade-math').value,
+        document.getElementById('grade-sci').value,
+        document.getElementById('grade-soc').value
+      ];
+      const writing = parseInt(document.getElementById('grade-writing').value, 10);
+      const penalty = parseInt(document.getElementById('exam-penalty').value, 10);
+
+      // 統計 A / B / C 數量與標示換算總和（嘉義第9關數值：A++=9, A+=8, A=7, B++=5, B+=4, B=3, C=1）
+      const cyValueMap = { 'A++': 9, 'A+': 8, 'A': 7, 'B++': 5, 'B+': 4, 'B': 3, 'C': 1 };
+      let countA = 0, countB = 0, countC = 0, markSum = 0;
+      grades.forEach(g => {
+        if (g.startsWith('A')) countA++;
+        else if (g.startsWith('B')) countB++;
+        else countC++;
+        markSum += cyValueMap[g];
+      });
+
+      document.getElementById('exam-badge-summary').textContent = `${countA}A ${countB}B ${countC}C ｜ 標示數值總和 ${markSum}/45`;
+      document.getElementById('res-tiebreaker').textContent = `${countA}A ${countB}B ${countC}C（${grades.join(' ')}｜寫作${writing}級）`;
+
+      let examScore = 0;
+      let nonExamScore = 0;
+      let maxTotal = 90;
+
+      if (currentSimDistrict === 'yl') {
+        maxTotal = 90;
+        const ylGradeMap = { 'A++': 6, 'A+': 6, 'A': 6, 'B++': 5, 'B+': 4.5, 'B': 4, 'C': 2 };
+        grades.forEach(g => { examScore += ylGradeMap[g]; });
+        examScore = Math.max(0, examScore - penalty * 0.3);
+
+        const wish = parseFloat(document.getElementById('yl-wish').value);
+        const econ = parseFloat(document.getElementById('yl-econ').value);
+        const nearby = parseFloat(document.getElementById('yl-nearby').value);
+        const attend = parseFloat(document.getElementById('yl-attend').value);
+        const conduct = parseFloat(document.getElementById('yl-conduct').value);
+        const balance = parseFloat(document.getElementById('yl-balance').value);
+        const remote = parseFloat(document.getElementById('yl-remote').value);
+
+        const bigM = Math.max(0, parseInt(document.getElementById('yl-merit-big').value || 0, 10));
+        const midM = Math.max(0, parseInt(document.getElementById('yl-merit-mid').value || 0, 10));
+        const smM = Math.max(0, parseInt(document.getElementById('yl-merit-sm').value || 0, 10));
+        const meritScore = Math.min(15, bigM * 4.5 + midM * 1.5 + smM * 0.5);
+        document.getElementById('yl-merit-sub').textContent = `小計：${meritScore.toFixed(1)} 分`;
+
+        const compScore = parseFloat(document.getElementById('yl-comp').value);
+        const fitScore = parseFloat(document.getElementById('yl-fitness').value);
+        const multiCapped = Math.min(25, meritScore + compScore + fitScore);
+        document.getElementById('yl-multi-badge').textContent = `採計 ${multiCapped.toFixed(1)} / 25 分`;
+
+        nonExamScore = wish + econ + nearby + attend + conduct + balance + remote + multiCapped;
+
+        document.getElementById('res-dist-label').textContent = '雲林區免試入學試算結果';
+        document.getElementById('res-max-label').textContent = '滿分 90 分';
+        document.getElementById('res-exam-score').textContent = `${examScore.toFixed(2).replace(/\.00$/, '')} / 30 分`;
+        document.getElementById('res-nonexam-score').textContent = `${nonExamScore.toFixed(1).replace(/\.0$/, '')} / 60 分`;
+
+      } else {
+        maxTotal = 82;
+        const cyGradeMap = { 'A++': 5, 'A+': 5, 'A': 5, 'B++': 3, 'B+': 3, 'B': 3, 'C': 1 };
+        grades.forEach(g => { examScore += cyGradeMap[g]; });
+        let writingScore = 0;
+        if (writing >= 5) writingScore = 2;
+        else if (writing >= 3) writingScore = 1.5;
+        else if (writing >= 1) writingScore = 1;
+        examScore = Math.max(0, examScore + writingScore - penalty * 0.27);
+
+        const wish = parseFloat(document.getElementById('cy-wish').value);
+        const econ = parseFloat(document.getElementById('cy-econ').value);
+        const balance = parseFloat(document.getElementById('cy-balance').value);
+        const guidance = parseFloat(document.getElementById('cy-guidance').value);
+
+        const moralBase = parseInt(document.getElementById('cy-moral-base').value, 10);
+        let moralScore = moralBase;
+        if (moralBase === 6) {
+          const bigM = Math.max(0, parseInt(document.getElementById('cy-merit-big').value || 0, 10));
+          const midM = Math.max(0, parseInt(document.getElementById('cy-merit-mid').value || 0, 10));
+          const smM = Math.max(0, parseInt(document.getElementById('cy-merit-sm').value || 0, 10));
+          moralScore = Math.min(12, 6 + bigM * 9 + midM * 3 + smM * 1);
+        }
+        document.getElementById('cy-moral-sub').textContent = `${moralScore} 分`;
+
+        const srvHrs = Math.max(0, parseInt(document.getElementById('cy-service-hrs').value || 0, 10));
+        const srvScore = Math.min(8, Math.floor(srvHrs / 2));
+        document.getElementById('cy-service-sub').textContent = `${srvScore} 分`;
+
+        const fitScore = parseFloat(document.getElementById('cy-fitness').value);
+        const compScore = parseFloat(document.getElementById('cy-comp').value);
+        const multiRaw = moralScore + srvScore + fitScore + compScore;
+        const multiCapped = Math.min(26, multiRaw);
+        document.getElementById('cy-multi-badge').textContent = `原始 ${multiRaw} 分 → 採計 ${multiCapped} / 26 分`;
+
+        nonExamScore = wish + econ + balance + guidance + multiCapped;
+
+        document.getElementById('res-dist-label').textContent = '嘉義區免試入學試算結果';
+        document.getElementById('res-max-label').textContent = '滿分 82 分';
+        document.getElementById('res-exam-score').textContent = `${examScore.toFixed(2).replace(/\.00$/, '')} / 27 分`;
+        document.getElementById('res-nonexam-score').textContent = `${nonExamScore} / 55 分`;
+      }
+
+      const rawTotal = +(examScore + nonExamScore).toFixed(2);
+      const bonusRate = parseFloat(document.getElementById('special-status').value);
+      const bonusTotal = +(rawTotal * (1 + bonusRate)).toFixed(2);
+
+      document.getElementById('res-raw-total').textContent = rawTotal.toFixed(2).replace(/\.00$/, '');
+
+      const bonusBox = document.getElementById('res-bonus-box');
+      if (bonusRate > 0) {
+        bonusBox.classList.remove('hidden');
+        document.getElementById('res-bonus-tag').textContent = `優待加分後 (+${Math.round(bonusRate * 100)}%)`;
+        document.getElementById('res-bonus-total').textContent = bonusTotal.toFixed(2).replace(/\.00$/, '');
+      } else {
+        bonusBox.classList.add('hidden');
+      }
+
+      // 執行校系落點比對（若有特殊身分優待，以加分後總分作為外加名額參考基準）
+      const effectiveScore = bonusRate > 0 ? bonusTotal : rawTotal;
+      evaluatePlacement(effectiveScore, rawTotal, bonusRate);
+    }
+
+    function evaluatePlacement(effectiveScore, rawTotal, bonusRate) {
+      const schools = currentSimDistrict === 'yl' ? yunlinSchools : chiayiSchools;
+      const dreamList = [], idealList = [], safeList = [], hardList = [];
+
+      schools.forEach(school => {
+        school.depts.forEach(dept => {
+          const item = {
+            schoolName: school.name,
+            pub: school.pub,
+            deptName: dept.name,
+            quota: dept.quota,
+            refExam: dept.refExam,
+            minScore: dept.minScore,
+            maxScore: dept.maxScore,
+            diff: +(effectiveScore - dept.minScore).toFixed(1)
+          };
+
+          if (effectiveScore >= dept.maxScore + 0.5) {
+            safeList.push(item);
+          } else if (effectiveScore >= dept.minScore) {
+            idealList.push(item);
+          } else if (effectiveScore >= dept.minScore - 3.5) {
+            dreamList.push(item);
+          } else {
+            hardList.push(item);
+          }
+        });
+      });
+
+      // 排序：夢幻與較高區由門檻低到高；理想與安全區由門檻高到低
+      dreamList.sort((a, b) => a.minScore - b.minScore);
+      idealList.sort((a, b) => b.minScore - a.minScore);
+      safeList.sort((a, b) => b.minScore - a.minScore);
+      hardList.sort((a, b) => a.minScore - b.minScore);
+
+      renderPlacementColumn('list-dream', 'count-dream', dreamList, 'amber');
+      renderPlacementColumn('list-ideal', 'count-ideal', idealList, 'emerald');
+      renderPlacementColumn('list-safe', 'count-safe', safeList, 'sky');
+      renderPlacementColumn('list-hard', 'count-hard', hardList, 'slate');
+
+      // 更新選填策略建議
+      const strategyBox = document.getElementById('res-strategy-box');
+      const wishRuleText = currentSimDistrict === 'yl'
+        ? '雲林區前 10 個志願皆為滿分 8 分（最多可填 50 志願）'
+        : '嘉義區前 6 個志願皆為滿分 10 分（最多可填 30 志願）';
+
+      let specialNote = '';
+      if (bonusRate > 0) {
+        specialNote = `<div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+          <strong>✨ 特殊身分加分提醒：</strong> 您的原始總分為 <strong>${rawTotal} 分</strong>，加分後為 <strong>${effectiveScore} 分</strong>。系統會先以原始總分與一般生比序，若未錄取再以加分後總分競爭各校 <strong>2% 外加名額</strong>（若該校外加名額僅 1～2 名，建議多填幾所同級志願以分散風險）。
+        </div>`;
+      }
+
+      strategyBox.innerHTML = `
+        <div class="font-extrabold text-slate-900 mb-1 flex items-center gap-1.5">
+          <i class="fa-solid fa-compass text-indigo-600"></i>
+          <span>志願選填策略建議</span>
+        </div>
+        <p class="text-xs text-slate-600">
+          目前配對結果：夢幻衝刺 <strong>${dreamList.length}</strong> 組、理想落點 <strong>${idealList.length}</strong> 組、安全保底 <strong>${safeList.length}</strong> 組。
+          善用「<strong>${wishRuleText}</strong>」的規則，建議採<strong>「2～3 個夢幻衝刺 ＋ 3～4 個理想主力 ＋ 2～3 個安全保底」</strong>階梯式排序，切勿只填 1～2 個志願！
+        </p>
+        ${specialNote}
+      `;
+    }
+
+    function renderPlacementColumn(listId, countId, items, color) {
+      document.getElementById(countId).textContent = `${items.length} 組`;
+      const container = document.getElementById(listId);
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">目前分數區間無此分級校系</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const pubBadge = item.pub === '公立'
+          ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800">公立</span>'
+          : '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">私立</span>';
+
+        const diffSign = item.diff >= 0 ? `+${item.diff}` : `${item.diff}`;
+        const diffColor = item.diff >= 0 ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-rose-700 bg-rose-50 border-rose-200';
+
+        return `
+          <div class="p-3 rounded-xl border border-slate-200 hover:border-${color}-400 bg-slate-50/40 transition">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <div class="flex items-center gap-1.5">
+                ${pubBadge}
+                <span class="font-extrabold text-slate-900 text-xs sm:text-sm">${item.schoolName}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-extrabold border ${diffColor} shrink-0">${diffSign} 分</span>
+            </div>
+            <div class="text-xs text-slate-700 font-medium">${item.deptName}</div>
+            <div class="mt-1.5 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+              <span>門檻：<strong>${item.minScore}～${item.maxScore}分</strong></span>
+              <span>參考：${item.refExam}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. 頁面載入初始化
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSchoolCards('yl');
+      renderSchoolCards('cy');
+      recalculate();
+    });
+  </script>
+</body>
+</html>
