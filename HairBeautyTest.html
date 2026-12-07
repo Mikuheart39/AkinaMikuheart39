@@ -150,6 +150,17 @@
             color: #0f172a;
         }
 
+        .unanswered-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: #991b1b;
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
         .options-list {
             display: flex;
             flex-direction: column;
@@ -178,6 +189,8 @@
             border: none; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
         }
         .submit-btn:hover { background: #059669; }
+        .submit-btn.retry { background: var(--primary-color); box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2); }
+        .submit-btn.retry:hover { background: var(--primary-hover); }
 
         /* 成績彈窗 */
         .modal {
@@ -231,7 +244,7 @@
 
     <!-- 考試交卷按鈕 -->
     <div class="action-bar" id="actionBar" style="display: none;">
-        <button class="submit-btn" onclick="submitExam()">完成作答並交卷</button>
+        <button class="submit-btn" id="submitBtn" onclick="submitExam()">完成作答並交卷</button>
     </div>
 </div>
 
@@ -244,13 +257,12 @@
             答對：0 題 | 答錯：0 題<br>
             總作答時間：<span id="modalTime">00:00</span>
         </div>
-        <button class="btn active" style="width: 100%; padding: 12px;" onclick="closeModal()">檢視答題狀況</button>
+        <button class="btn active" style="width: 100%; padding: 12px;" onclick="closeModal()">檢視答題狀況（查看錯題）</button>
     </div>
 </div>
 
 <script>
 // ==================== 題庫資料載入與解析 ====================
-// 將原始文本轉換為系統可讀取的 JSON 格式
 const rawData = `1.( 1 ) 遇有訪客需引導時，接待者與訪客行進時的位置 (1)接待者在前，訪客在後 (2)接待者在後，訪客在前 (3)兩者並行 (4)隨意。
 2.( 1 ) 上樓梯時的禮儀是，應讓女士與尊長 (1)走在前面 (2)走在後面 (3)走在中間 (4)前後隨意。
 3.( 3 ) 遇有訪客，奉茶水時 (1)請其自行取用 (2)杯中茶水倒滿 (3)杯中倒七～八分滿的茶水 (4)杯中茶水五分滿。
@@ -458,8 +470,6 @@ let questionBank = [];
 function parseQuestions() {
     const lines = rawData.trim().split('\n');
     const keyMap = {'1': 'A', '2': 'B', '3': 'C', '4': 'D'};
-    
-    // 正則表達式捕捉 題號、答案、題目、及四個選項
     const regex = /^(\d+)\.\(\s*([1-4])\s*\)\s*(.+?)\s*\(1\)(.+?)\s*\(2\)(.+?)\s*\(3\)(.+?)\s*\(4\)(.+?)$/;
     
     lines.forEach(line => {
@@ -487,6 +497,7 @@ parseQuestions();
 let currentRange = 1; 
 let currentMode = 'practice'; // 'practice' | 'exam'
 let userAnswers = {}; 
+let isExamSubmitted = false; // 新增：追蹤考試是否已交卷
 let timerInterval = null;
 let secondsElapsed = 0;
 
@@ -496,16 +507,21 @@ window.onload = function() { renderQuiz(); };
 function changeRange(range) {
     currentRange = range;
     userAnswers = {};
+    isExamSubmitted = false;
     document.querySelectorAll('#rangeBtns .btn').forEach((btn, idx) => {
         btn.classList.toggle('active', idx + 1 === range);
     });
-    if (currentMode === 'exam') resetTimer();
+    if (currentMode === 'exam') {
+        resetSubmitButton();
+        resetTimer();
+    }
     renderQuiz();
 }
 
 function changeMode(mode) {
     currentMode = mode;
     userAnswers = {};
+    isExamSubmitted = false;
 
     document.querySelectorAll('#modeBtns .btn').forEach((btn) => {
         btn.classList.remove('active');
@@ -519,6 +535,7 @@ function changeMode(mode) {
     if (mode === 'exam') {
         timerBox.style.display = 'inline-block';
         actionBar.style.display = 'block';
+        resetSubmitButton();
         startTimer();
     } else {
         timerBox.style.display = 'none';
@@ -526,6 +543,13 @@ function changeMode(mode) {
         stopTimer();
     }
     renderQuiz();
+}
+
+function resetSubmitButton() {
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.innerText = '完成作答並交卷';
+    submitBtn.classList.remove('retry');
+    submitBtn.onclick = submitExam;
 }
 
 // ===== 核心渲染功能 =====
@@ -542,7 +566,7 @@ function renderQuiz() {
     container.innerHTML = '';
     navGrid.innerHTML = '';
 
-    questions.forEach((q, index) => {
+    questions.forEach((q) => {
         const qNumber = q.id;
         const userAnswer = userAnswers[q.id];
 
@@ -550,10 +574,18 @@ function renderQuiz() {
         const navBtn = document.createElement('button');
         navBtn.className = 'nav-btn';
         navBtn.innerText = qNumber;
-        if (userAnswer) {
-            if (currentMode === 'practice') navBtn.classList.add(userAnswer === q.answer ? 'correct' : 'wrong');
-            else navBtn.classList.add('answered');
+        
+        if (currentMode === 'practice') {
+            if (userAnswer) navBtn.classList.add(userAnswer === q.answer ? 'correct' : 'wrong');
+        } else {
+            // 考試模式：交卷後顯示對錯（未答也算錯），交卷前顯示已答
+            if (isExamSubmitted) {
+                navBtn.classList.add(userAnswer === q.answer ? 'correct' : 'wrong');
+            } else if (userAnswer) {
+                navBtn.classList.add('answered');
+            }
         }
+        
         navBtn.onclick = () => document.getElementById(`q_card_${q.id}`).scrollIntoView({ behavior: 'smooth' });
         navGrid.appendChild(navBtn);
 
@@ -565,8 +597,14 @@ function renderQuiz() {
         let optionsHTML = '';
         for (const [key, val] of Object.entries(q.options)) {
             let optionClass = 'option-item';
-            if (userAnswer) {
-                if (currentMode === 'practice') {
+            if (currentMode === 'practice') {
+                if (userAnswer) {
+                    if (key === q.answer) optionClass += ' correct';
+                    else if (key === userAnswer) optionClass += ' wrong';
+                }
+            } else {
+                // 考試模式
+                if (isExamSubmitted) {
                     if (key === q.answer) optionClass += ' correct';
                     else if (key === userAnswer) optionClass += ' wrong';
                 } else {
@@ -576,8 +614,13 @@ function renderQuiz() {
             optionsHTML += `<div class="${optionClass}" onclick="selectOption(${q.id}, '${key}')"><strong>(${key})</strong> ${val}</div>`;
         }
 
+        // 若考試交卷後該題未作答，在題目後方加上提示標籤
+        const unansweredTag = (currentMode === 'exam' && isExamSubmitted && !userAnswer) 
+            ? '<span class="unanswered-badge">未作答</span>' 
+            : '';
+
         card.innerHTML = `
-            <div class="question-title">${qNumber}. ${q.question}</div>
+            <div class="question-title">${qNumber}. ${q.question}${unansweredTag}</div>
             <div class="options-list">${optionsHTML}</div>
         `;
         
@@ -586,7 +629,10 @@ function renderQuiz() {
 }
 
 function selectOption(qId, selectedKey) {
+    // 練習模式作答後鎖定；考試模式交卷後鎖定
     if (currentMode === 'practice' && userAnswers[qId]) return; 
+    if (currentMode === 'exam' && isExamSubmitted) return;
+
     userAnswers[qId] = selectedKey;
     renderQuiz();
 }
@@ -601,14 +647,25 @@ function updateTimerDisplay() {
 
 function submitExam() {
     stopTimer();
+    isExamSubmitted = true; // 標記考試已交卷
+    
     const questions = getCurrentQuestions();
     let correctCount = 0;
     questions.forEach(q => { if (userAnswers[q.id] === q.answer) correctCount++; });
     
+    // 重新渲染題目與導覽列以顯示正確與錯誤標記
+    renderQuiz();
+
+    // 將交卷按鈕切換為「重新測驗」
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.innerText = '🔄 重新測驗本區';
+    submitBtn.classList.add('retry');
+    submitBtn.onclick = () => changeRange(currentRange);
+    
     // 每題2分 (每區50題，滿分100分)
     document.getElementById('modalScore').innerText = `${correctCount * 2} 分`;
     document.getElementById('modalDetail').innerHTML = `
-        答對：${correctCount} 題 | 答錯：${50 - correctCount} 題<br>
+        答對：${correctCount} 題 | 答錯/未答：${50 - correctCount} 題<br>
         答題時間：${String(Math.floor(secondsElapsed / 60)).padStart(2, '0')} 分 ${String(secondsElapsed % 60).padStart(2, '0')} 秒`;
     document.getElementById('scoreModal').style.display = 'flex';
 }
@@ -618,3 +675,4 @@ function closeModal() { document.getElementById('scoreModal').style.display = 'n
 
 </body>
 </html>
+```[cite: 11]
