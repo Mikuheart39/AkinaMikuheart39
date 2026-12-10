@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>鉗工基礎工作組 競賽題庫線上練習與測驗系統</title>
+    <title>化工職群 競賽題庫線上練習與測驗系統</title>
     <style>
         :root {
             --primary-color: #2563eb;
@@ -178,6 +178,17 @@
             color: #0f172a;
         }
 
+        .unanswered-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: #991b1b;
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
         .question-image {
             max-width: 100%;
             max-height: 300px;
@@ -223,6 +234,8 @@
             border: none; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
         }
         .submit-btn:hover { background: #059669; }
+        .submit-btn.retry { background: var(--primary-color); box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2); }
+        .submit-btn.retry:hover { background: var(--primary-hover); }
 
         /* 成績彈窗 */
         .modal {
@@ -245,7 +258,7 @@
             <button class="file-btn" onclick="exportJSON()">💾 匯出題庫 (JSON)</button>
             <button class="file-btn" onclick="importJSON()">📂 匯入題庫 (JSON)</button>
         </div>
-        <h1>鉗工基礎工作組 競賽題庫練習與測驗系統</h1>
+        <h1>化工職群 競賽題庫練習與測驗系統</h1>
         <div class="subtitle">學科題庫（共200題，每題2分，滿分100分）</div>
     </header>
 
@@ -281,7 +294,7 @@
 
     <!-- 考試交卷按鈕 -->
     <div class="action-bar" id="actionBar" style="display: none;">
-        <button class="submit-btn" onclick="submitExam()">完成作答並交卷</button>
+        <button class="submit-btn" id="submitBtn" onclick="submitExam()">完成作答並交卷</button>
     </div>
 </div>
 
@@ -294,7 +307,7 @@
             答對：0 題 | 答錯：0 題<br>
             總作答時間：<span id="modalTime">00:00</span>
         </div>
-        <button class="btn active" style="width: 100%; padding: 12px;" onclick="closeModal()">檢視答題狀況</button>
+        <button class="btn active" style="width: 100%; padding: 12px;" onclick="closeModal()">檢視答題狀況（查看錯題）</button>
     </div>
 </div>
 
@@ -2284,11 +2297,12 @@ let questionBank = [
     {
         "id": 181,
         "question": "下列物質何者莫耳溶解度最大？",
+        "image": "https://i.urusai.cc/pJanG.jpg",
         "options": {
-            "A": "",
-            "B": "",
-            "C": "",
-            "D": ""
+            "A": "選項 A",
+            "B": "選項 B",
+            "C": "選項 C",
+            "D": "選項 D"
         },
         "answer": "D"
     },
@@ -2492,7 +2506,7 @@ let questionBank = [
     },
     {
         "id": 200,
-        "question": "溫度增高10C，若反應速率增1倍，試問溫度增高50°C時，其反應速率為初速之若干倍？",
+        "question": "溫度增高10°C，若反應速率增1倍，試問溫度增高50°C時，其反應速率為初速之若干倍？",
         "options": {
             "A": "5",
             "B": "10",
@@ -2508,6 +2522,7 @@ let questionBank = [
 let currentRange = 1; 
 let currentMode = 'practice'; // 'practice' | 'exam' | 'edit'
 let userAnswers = {}; 
+let isExamSubmitted = false;
 let timerInterval = null;
 let secondsElapsed = 0;
 
@@ -2518,7 +2533,7 @@ function exportJSON() {
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questionBank, null, 4));
     const downloadAnchorNode = document.createElement('a');
     downloadAnchorNode.setAttribute("href", dataStr);
-    downloadAnchorNode.setAttribute("download", "鉗工題庫_自訂.json");
+    downloadAnchorNode.setAttribute("download", "化工題庫_自訂.json");
     document.body.appendChild(downloadAnchorNode);
     downloadAnchorNode.click();
     downloadAnchorNode.remove();
@@ -2538,6 +2553,8 @@ function importJSON() {
                 const parsed = JSON.parse(readerEvent.target.result);
                 if (Array.isArray(parsed) && parsed.length > 0) {
                     questionBank = parsed;
+                    userAnswers = {};
+                    isExamSubmitted = false;
                     alert('✅ 題庫匯入成功！');
                     renderQuiz();
                 } else {
@@ -2555,16 +2572,21 @@ function importJSON() {
 function changeRange(range) {
     currentRange = range;
     userAnswers = {};
+    isExamSubmitted = false;
     document.querySelectorAll('#rangeBtns .btn').forEach((btn, idx) => {
         btn.classList.toggle('active', idx + 1 === range);
     });
-    if (currentMode === 'exam') resetTimer();
+    if (currentMode === 'exam') {
+        resetSubmitButton();
+        resetTimer();
+    }
     renderQuiz();
 }
 
 function changeMode(mode) {
     currentMode = mode;
     userAnswers = {};
+    isExamSubmitted = false;
 
     document.querySelectorAll('#modeBtns .btn').forEach((btn) => {
         btn.classList.remove('active', 'active-edit');
@@ -2579,6 +2601,7 @@ function changeMode(mode) {
     if (mode === 'exam') {
         timerBox.style.display = 'inline-block';
         actionBar.style.display = 'block';
+        resetSubmitButton();
         startTimer();
     } else {
         timerBox.style.display = 'none';
@@ -2586,6 +2609,13 @@ function changeMode(mode) {
         stopTimer();
     }
     renderQuiz();
+}
+
+function resetSubmitButton() {
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.innerText = '完成作答並交卷';
+    submitBtn.classList.remove('retry');
+    submitBtn.onclick = submitExam;
 }
 
 // ===== 圖片處理功能 =====
@@ -2643,10 +2673,19 @@ function renderQuiz() {
         const navBtn = document.createElement('button');
         navBtn.className = 'nav-btn';
         navBtn.innerText = qNumber;
-        if (userAnswer && currentMode !== 'edit') {
-            if (currentMode === 'practice') navBtn.classList.add(userAnswer === q.answer ? 'correct' : 'wrong');
-            else navBtn.classList.add('answered');
+        
+        if (currentMode !== 'edit') {
+            if (currentMode === 'practice') {
+                if (userAnswer) navBtn.classList.add(userAnswer === q.answer ? 'correct' : 'wrong');
+            } else {
+                if (isExamSubmitted) {
+                    navBtn.classList.add(userAnswer === q.answer ? 'correct' : 'wrong');
+                } else if (userAnswer) {
+                    navBtn.classList.add('answered');
+                }
+            }
         }
+        
         navBtn.onclick = () => document.getElementById(`q_card_${q.id}`).scrollIntoView({ behavior: 'smooth' });
         navGrid.appendChild(navBtn);
 
@@ -2694,8 +2733,13 @@ function renderQuiz() {
             
             for (const [key, val] of Object.entries(q.options)) {
                 let optionClass = 'option-item';
-                if (userAnswer) {
-                    if (currentMode === 'practice') {
+                if (currentMode === 'practice') {
+                    if (userAnswer) {
+                        if (key === q.answer) optionClass += ' correct';
+                        else if (key === userAnswer) optionClass += ' wrong';
+                    }
+                } else {
+                    if (isExamSubmitted) {
                         if (key === q.answer) optionClass += ' correct';
                         else if (key === userAnswer) optionClass += ' wrong';
                     } else {
@@ -2705,8 +2749,12 @@ function renderQuiz() {
                 optionsHTML += `<div class="${optionClass}" onclick="selectOption(${q.id}, '${key}')"><strong>(${key})</strong> ${val}</div>`;
             }
 
+            const unansweredTag = (currentMode === 'exam' && isExamSubmitted && !userAnswer) 
+                ? '<span class="unanswered-badge">未作答</span>' 
+                : '';
+
             card.innerHTML = `
-                <div class="question-title">${qNumber}. ${q.question}</div>
+                <div class="question-title">${qNumber}. ${q.question}${unansweredTag}</div>
                 ${imgHTML}
                 <div class="options-list">${optionsHTML}</div>
             `;
@@ -2717,6 +2765,8 @@ function renderQuiz() {
 
 function selectOption(qId, selectedKey) {
     if (currentMode === 'practice' && userAnswers[qId]) return; 
+    if (currentMode === 'exam' && isExamSubmitted) return;
+
     userAnswers[qId] = selectedKey;
     renderQuiz();
 }
@@ -2731,12 +2781,22 @@ function updateTimerDisplay() {
 
 function submitExam() {
     stopTimer();
+    isExamSubmitted = true;
+    
     const questions = getCurrentQuestions();
     let correctCount = 0;
     questions.forEach(q => { if (userAnswers[q.id] === q.answer) correctCount++; });
+    
+    renderQuiz();
+
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.innerText = '🔄 重新測驗本區';
+    submitBtn.classList.add('retry');
+    submitBtn.onclick = () => changeRange(currentRange);
+    
     document.getElementById('modalScore').innerText = `${correctCount * 2} 分`;
     document.getElementById('modalDetail').innerHTML = `
-        答對：${correctCount} 題 | 答錯：${50 - correctCount} 題<br>
+        答對：${correctCount} 題 | 答錯/未答：${50 - correctCount} 題<br>
         答題時間：${String(Math.floor(secondsElapsed / 60)).padStart(2, '0')} 分 ${String(secondsElapsed % 60).padStart(2, '0')} 秒`;
     document.getElementById('scoreModal').style.display = 'flex';
 }
@@ -2746,3 +2806,4 @@ function closeModal() { document.getElementById('scoreModal').style.display = 'n
 
 </body>
 </html>
+```[cite: 14]
