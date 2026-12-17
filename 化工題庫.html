@@ -259,7 +259,7 @@
             <button class="file-btn" onclick="importJSON()">📂 匯入題庫 (JSON)</button>
         </div>
         <h1>化工職群 競賽題庫練習與測驗系統</h1>
-        <div class="subtitle">學科題庫（共200題，每題2分，滿分100分）</div>
+        <div class="subtitle">學科題庫（共200題，滿分100分）</div>
     </header>
 
     <!-- 控制面板：選擇分區與模式 -->
@@ -267,10 +267,15 @@
         <div>
             <span style="font-weight: bold; margin-right: 8px;">選擇分區：</span>
             <div class="btn-group" id="rangeBtns">
-                <button class="btn active" onclick="changeRange(1)">第1~50題</button>
-                <button class="btn" onclick="changeRange(2)">第51~100題</button>
-                <button class="btn" onclick="changeRange(3)">第101~150題</button>
-                <button class="btn" onclick="changeRange(4)">第151~200題</button>
+                <button class="btn active" data-range="1-50" onclick="changeRange('1-50')">第1~50題</button>
+                <button class="btn" data-range="51-100" onclick="changeRange('51-100')">第51~100題</button>
+                <button class="btn" data-range="101-150" onclick="changeRange('101-150')">第101~150題</button>
+                <button class="btn" data-range="151-200" onclick="changeRange('151-200')">第151~200題</button>
+                <button class="btn" data-range="1-100" onclick="changeRange('1-100')">第1~100題</button>
+                <button class="btn" data-range="101-200" onclick="changeRange('101-200')">第101~200題</button>
+                <button class="btn" data-range="random-50" onclick="changeRange('random-50')">🎲 隨機50題</button>
+                <button class="btn" data-range="random-100" onclick="changeRange('random-100')">🎲 隨機100題</button>
+                <button class="btn" data-range="all" onclick="changeRange('all')">📚 全範圍 (1~200題)</button>
             </div>
         </div>
 
@@ -2519,14 +2524,18 @@ let questionBank = [
 // =================================================
 
 // 全局狀態控制
-let currentRange = 1; 
+let currentRange = '1-50';
+let currentQuestionsList = [];
 let currentMode = 'practice'; // 'practice' | 'exam' | 'edit'
 let userAnswers = {}; 
 let isExamSubmitted = false;
 let timerInterval = null;
 let secondsElapsed = 0;
 
-window.onload = function() { renderQuiz(); };
+window.onload = function() {
+    prepareCurrentQuestions();
+    renderQuiz();
+};
 
 // ===== 檔案處理功能 =====
 function exportJSON() {
@@ -2556,6 +2565,7 @@ function importJSON() {
                     userAnswers = {};
                     isExamSubmitted = false;
                     alert('✅ 題庫匯入成功！');
+                    prepareCurrentQuestions();
                     renderQuiz();
                 } else {
                     alert('格式錯誤：無法識別題庫陣列。');
@@ -2573,14 +2583,48 @@ function changeRange(range) {
     currentRange = range;
     userAnswers = {};
     isExamSubmitted = false;
-    document.querySelectorAll('#rangeBtns .btn').forEach((btn, idx) => {
-        btn.classList.toggle('active', idx + 1 === range);
+    document.querySelectorAll('#rangeBtns .btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-range') === range);
     });
+    prepareCurrentQuestions();
     if (currentMode === 'exam') {
         resetSubmitButton();
         resetTimer();
     }
     renderQuiz();
+}
+
+function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function prepareCurrentQuestions() {
+    if (currentRange === '1-50') {
+        currentQuestionsList = questionBank.slice(0, 50);
+    } else if (currentRange === '51-100') {
+        currentQuestionsList = questionBank.slice(50, 100);
+    } else if (currentRange === '101-150') {
+        currentQuestionsList = questionBank.slice(100, 150);
+    } else if (currentRange === '151-200') {
+        currentQuestionsList = questionBank.slice(150, 200);
+    } else if (currentRange === '1-100') {
+        currentQuestionsList = questionBank.slice(0, 100);
+    } else if (currentRange === '101-200') {
+        currentQuestionsList = questionBank.slice(100, 200);
+    } else if (currentRange === 'random-50') {
+        currentQuestionsList = shuffleArray(questionBank).slice(0, 50);
+    } else if (currentRange === 'random-100') {
+        currentQuestionsList = shuffleArray(questionBank).slice(0, 100);
+    } else if (currentRange === 'all') {
+        currentQuestionsList = [...questionBank];
+    } else {
+        currentQuestionsList = questionBank.slice(0, 50);
+    }
 }
 
 function changeMode(mode) {
@@ -2653,8 +2697,7 @@ function updateQuestionField(qId, field, value, optKey = null) {
 
 // ===== 核心渲染功能 =====
 function getCurrentQuestions() {
-    const startIdx = (currentRange - 1) * 50;
-    return questionBank.slice(startIdx, startIdx + 50);
+    return currentQuestionsList;
 }
 
 function renderQuiz() {
@@ -2666,7 +2709,7 @@ function renderQuiz() {
     navGrid.innerHTML = '';
 
     questions.forEach((q, index) => {
-        const qNumber = (currentRange - 1) * 50 + index + 1;
+        const qNumber = currentRange.startsWith('random-') ? (index + 1) : q.id;
         const userAnswer = userAnswers[q.id];
 
         // 1. 建立導覽按鈕
@@ -2794,9 +2837,11 @@ function submitExam() {
     submitBtn.classList.add('retry');
     submitBtn.onclick = () => changeRange(currentRange);
     
-    document.getElementById('modalScore').innerText = `${correctCount * 2} 分`;
+    const totalQuestions = questions.length;
+    const score = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+    document.getElementById('modalScore').innerText = `${score} 分`;
     document.getElementById('modalDetail').innerHTML = `
-        答對：${correctCount} 題 | 答錯/未答：${50 - correctCount} 題<br>
+        答對：${correctCount} 題 | 答錯/未答：${totalQuestions - correctCount} 題（共 ${totalQuestions} 題）<br>
         答題時間：${String(Math.floor(secondsElapsed / 60)).padStart(2, '0')} 分 ${String(secondsElapsed % 60).padStart(2, '0')} 秒`;
     document.getElementById('scoreModal').style.display = 'flex';
 }
@@ -2807,3 +2852,4 @@ function closeModal() { document.getElementById('scoreModal').style.display = 'n
 </body>
 </html>
 ```[cite: 14]
+ㄘ
